@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="body" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ff9484"/>
+      <stop offset=".4" stop-color="#ea2a2c"/>
+      <stop offset="1" stop-color="#96101a"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M100 166c9 6-9 12-1 18 4 3 1 5-1 7" fill="none" stroke="#6b5a66" stroke-width="2" stroke-linecap="round"/>
+  <path d="M100 150l-10 16c6 3 14 3 20 0z" fill="#a8121c"/>
+  <path d="M93 162c4 2 10 2 14 0" fill="none" stroke="#6e0a12" stroke-width="1.500" stroke-linecap="round"/>
+  <path d="M100 10c40 0 66 32 66 70 0 40-36 72-66 74-30-2-66-34-66-74 0-38 26-70 66-70z" fill="url(#body)"/>
+  <path d="M152 104c-8 22-26 38-46 44" fill="none" stroke="#ff8f84" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="72" cy="50" rx="13" ry="24" transform="rotate(28 72 50)" fill="url(#shine)"/>
+  <ellipse cx="56" cy="88" rx="4" ry="7" transform="rotate(12 56 88)" fill="#fff" opacity=".4"/>
+</svg>
