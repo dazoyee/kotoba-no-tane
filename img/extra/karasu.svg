@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#465678"/>
+      <stop offset=".4" stop-color="#1c212e"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#5069a0"/>
+      <stop offset=".5" stop-color="#1e2638"/>
+      <stop offset="1" stop-color="#0a0b10"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#565a66"/>
+      <stop offset="1" stop-color="#15161a"/>
+    </linearGradient>
+  </defs>
+  <!-- お・あし -->
+  <path d="M148 110l44 26-7 12-48-18z" fill="#0d0e13"/>
+  <path d="M152 116l34 20" fill="none" stroke="#3d4f7c" stroke-width="2.400" stroke-linecap="round"/>
+  <g fill="none" stroke="#2a2c33" stroke-width="5" stroke-linecap="round">
+    <path d="M94 138l-4 38M90 176l-17 4M90 176l-13-7M90 176l12 5M120 138l-1 38M119 176l-17 4M119 176l-13-7M119 176l12 5"/>
+  </g>
+  <!-- からだ -->
+  <path d="M40 60c2-16 16-28 34-28 16 0 28 8 34 22 24 8 48 24 62 44 8 10 14 22 18 34l-30-8c-12 12-32 20-54 18-28-2-48-20-54-44-4-12-8-24-10-38z" fill="url(#body)"/>
+  <!-- はね -->
+  <path d="M92 70c26 0 56 18 78 48-18 10-46 12-66 2-18-10-24-34-12-50z" fill="url(#wing)"/>
+  <g fill="none" stroke="#6f8cc8" stroke-linecap="round">
+    <path d="M100 82c20 4 40 16 56 32M94 96c16 4 32 12 46 24M96 110c10 2 20 6 30 12" stroke-opacity=".55" stroke-width="2.200"/>
+    <path d="M52 44c8-7 20-9 32-5M112 60c18 8 34 18 46 30" stroke-opacity=".6" stroke-width="3.400"/>
+    <path d="M52 92c4 14 12 26 24 34" stroke-opacity=".3" stroke-width="3"/>
+  </g>
+  <!-- くちばし -->
+  <path d="M44 50c-12 2-22 8-30 18 11 2 22 2 32-3 3-4 2-11-2-15z" fill="url(#beak)"/>
+  <path d="M16 67c10-1 20-3 29-7" fill="none" stroke="#07080b" stroke-opacity=".7" stroke-width="1.400" stroke-linecap="round"/>
+  <!-- め -->
+  <circle cx="59" cy="53" r="5" fill="#7088b8"/>
+  <circle cx="59" cy="53" r="3.600" fill="#050506"/>
+  <circle cx="57.800" cy="51.700" r="1.300" fill="#fff"/>
+</svg>

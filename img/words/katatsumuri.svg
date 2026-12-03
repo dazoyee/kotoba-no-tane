@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6c8"/>
+      <stop offset=".6" stop-color="#d6bf96"/>
+      <stop offset="1" stop-color="#9a8260"/>
+    </linearGradient>
+    <radialGradient id="shell" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#f2c684"/>
+      <stop offset=".5" stop-color="#bf7b3c"/>
+      <stop offset="1" stop-color="#6a3a1a"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- つの -->
+  <g fill="none" stroke="#dcc8a0" stroke-linecap="round">
+    <path d="M34 112c-3-15-7-28-12-40M45 108c0-15 2-29 6-42" stroke-width="5.500"/>
+    <path d="M27 132c-6 1-11 4-14 9M34 138c-4 2-7 5-9 9" stroke-width="4.500"/>
+  </g>
+  <circle cx="21.500" cy="70" r="5.500" fill="#e6d4ae"/><circle cx="51.500" cy="64" r="5.500" fill="#e6d4ae"/>
+  <circle cx="21" cy="69" r="2.600" fill="#2a2018"/><circle cx="51" cy="63" r="2.600" fill="#2a2018"/>
+  <!-- からだ -->
+  <path d="M12 162c0-9 4-15 11-19 2-12 2-22 4-30 3-10 13-14 21-10 8 4 10 14 8 24-2 9 0 15 8 19h80c21 0 37 7 45 21 2 5-2 9-8 9H25c-8 0-13-5-13-14z" fill="url(#body)"/>
+  <path d="M18 166c40 5 110 5 164 2" fill="none" stroke="#8a7252" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#b39a74" opacity=".55"><circle cx="34" cy="150" r="1.800"/><circle cx="44" cy="158" r="1.800"/><circle cx="40" cy="128" r="1.800"/><circle cx="30" cy="160" r="1.800"/><circle cx="58" cy="160" r="1.800"/><circle cx="168" cy="160" r="1.800"/></g>
+  <!-- から -->
+  <circle cx="120" cy="96" r="59" fill="url(#shell)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M62 124c6-3 11-8 14-16a44 44 0 0 1 88 0 34 34 0 0 1-68 0 25 25 0 0 1 50 0 17 17 0 0 1-34 0 9.500 9.500 0 0 1 19 0" stroke="#5a2e12" stroke-opacity=".8" stroke-width="4.500"/>
+    <path d="M84 66c10-12 26-18 42-17M104 96c4-10 14-16 24-14" stroke="#ffe6b8" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M150 50l-8 18M168 72l-12 12M176 100h-12M170 126l-10-8M100 42l4 20M74 64l12 14" stroke="#5a2e12" stroke-opacity=".3" stroke-width="2"/>
+  </g>
+  <ellipse cx="92" cy="62" rx="20" ry="11" transform="rotate(-38 92 62)" fill="url(#shine)"/>
+</svg>

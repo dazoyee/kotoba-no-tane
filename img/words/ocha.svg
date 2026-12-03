@@ -20,10 +20,12 @@
       <stop offset="1" stop-color="#768c22"/>
     </radialGradient>
   </defs>
-  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5">
-    <path d="M84 54c-8-12 8-18 0-32" stroke-opacity=".8"/>
-    <path d="M114 56c-8-14 8-22 0-40" stroke-opacity=".65"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M82 46c-7-10 6-16 1-28" stroke-opacity=".55" stroke-width="7"/>
+    <path d="M112 46c-7-11 7-18 1-30" stroke-opacity=".45" stroke-width="8"/>
+    <path d="M82 46c-7-10 6-16 1-28M112 46c-7-11 7-18 1-30" stroke-opacity=".7" stroke-width="3"/>
   </g>
+  <g transform="translate(-12 -22) scale(1.12)">
   <path d="M62 170l2 13q36 6 72 0l2-13z" fill="#4e2812"/>
   <path d="M40 78c0 42 4 82 16 96q44 12 88 0c12-14 16-54 16-96z" fill="url(#clay)"/>
   <path d="M40 78c0 12 0 22 1 32 13 3 24 20 40 12 15-8 27 10 41-2 12-10 24 4 36-12 2-10 2-20 2-30z" fill="url(#glaze)"/>
@@ -33,4 +35,5 @@
   <ellipse cx="100" cy="83" rx="52" ry="12" fill="url(#tea)"/>
   <path d="M62 80q14-6 30-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>
   <path d="M40 78a60 19 0 0 0 120 0" fill="none" stroke="#fffaf0" stroke-width="2"/>
+  </g>
 </svg>

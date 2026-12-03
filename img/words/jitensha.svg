@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="126">
+      <stop offset="0" stop-color="#4a96f7"/>
+      <stop offset=".5" stop-color="#1f6fe0"/>
+      <stop offset="1" stop-color="#124aa8"/>
+    </linearGradient>
+    <linearGradient id="tire" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="0" y2="34">
+      <stop offset="0" stop-color="#55565a"/>
+      <stop offset="1" stop-color="#17171a"/>
+    </linearGradient>
+  </defs>
+  <g fill="none">
+    <g transform="translate(148 122)">
+      <circle r="31" stroke="url(#tire)" stroke-width="6"/>
+      <circle r="26.5" stroke="#c9ced5" stroke-width="2.6"/>
+      <path d="M-26 0h52M-24-10l48 20M-18.4-18.4l36.8 36.8M-10-24l20 48M0-26v52M10-24l-20 48M18.4-18.4l-36.8 36.8M24-10l-48 20" stroke="#8d95a1" stroke-width=".9"/>
+    </g>
+    <g transform="translate(52 122)">
+      <circle r="31" stroke="url(#tire)" stroke-width="6"/>
+      <circle r="26.5" stroke="#c9ced5" stroke-width="2.6"/>
+      <path d="M-26 0h52M-24-10l48 20M-18.4-18.4l36.8 36.8M-10-24l20 48M0-26v52M10-24l-20 48M18.4-18.4l-36.8 36.8M24-10l-48 20" stroke="#8d95a1" stroke-width=".9"/>
+    </g>
+    <path d="M102 124l-8-16" stroke="#7d858f" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M87 107h14" stroke="#26272b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M102 115l46 3M102 133l46-6.5" stroke="#5b616b" stroke-width="1.5"/>
+    <g stroke="url(#blue)" stroke-linecap="round">
+      <path d="M102 124h46" stroke-width="4.5"/>
+      <path d="M116 72l32 50" stroke-width="4.2"/>
+      <path d="M74 78c-4 18-13 32-22 44" stroke-width="5"/>
+      <path d="M102 124L116 72M116 72L72 66M102 124L73.5 77" stroke-width="6.4"/>
+      <path d="M69.5 60l4.5 18" stroke-width="7.6"/>
+    </g>
+    <path d="M112 70L77 65.2M97 113L77 81" stroke="#a9d0ff" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M116 72l3-13M69.5 60L67 50" stroke="#aab1bb" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M67 50c-5-4 0-7.5 8-6.5l11 2" stroke="#aab1bb" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M78 44l10 2.2" stroke="#26272b" stroke-width="5.2" stroke-linecap="round"/>
+    <circle cx="102" cy="124" r="9" stroke="#8d95a1" stroke-width="3"/>
+    <path d="M102 124l8 16" stroke="#7d858f" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M103 141h14" stroke="#26272b" stroke-width="4.4" stroke-linecap="round"/>
+  </g>
+  <circle cx="148" cy="122" r="4.6" fill="#7d858f"/>
+  <circle cx="52" cy="122" r="3.6" fill="#7d858f"/>
+  <circle cx="102" cy="124" r="3.4" fill="#5b616b"/>
+  <path d="M103 58c6-5 24-6 33-2 3 2 0 6-6 6h-19c-5 0-9-1-8-4z" fill="#26272b"/>
+  <path d="M108 56.5c6-2.5 16-3 24-1" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="red" cx="34%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ff7a55"/>
+      <stop offset=".45" stop-color="#e3261b"/>
+      <stop offset="1" stop-color="#8a0d10"/>
+    </radialGradient>
+    <radialGradient id="blk" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#4a4640"/>
+      <stop offset="1" stop-color="#14110e"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-24 100 106)">
+    <!-- あし・しょっかく -->
+    <g fill="none" stroke="#1c1814" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 76L40 62l-6-12M42 110l-18 2-8 9M50 146l-14 14-1 11M142 76l18-14 6-12M158 110l18 2 8 9M150 146l14 14 1 11"/>
+      <path d="M92 30c-5-8-11-12-19-13M108 30c5-8 11-12 19-13" stroke-width="2.600"/>
+    </g>
+    <!-- あたま -->
+    <ellipse cx="100" cy="35" rx="17" ry="11" fill="url(#blk)"/>
+    <circle cx="89" cy="32" r="3.200" fill="#f4f0e6"/><circle cx="111" cy="32" r="3.200" fill="#f4f0e6"/>
+    <!-- むね -->
+    <path d="M58 68c2-20 18-33 42-33s40 13 42 33c-13-6-27-8-42-8s-29 2-42 8z" fill="url(#blk)"/>
+    <ellipse cx="70" cy="52" rx="8" ry="5.500" transform="rotate(-35 70 52)" fill="#f4f0e6"/>
+    <ellipse cx="130" cy="52" rx="8" ry="5.500" transform="rotate(35 130 52)" fill="#f4f0e6"/>
+    <!-- はね -->
+    <path d="M100 52c37 0 65 27 65 64 0 38-28 66-65 66s-65-28-65-66c0-37 28-64 65-64z" fill="url(#red)"/>
+    <path d="M100 54v127" fill="none" stroke="#5e0a0c" stroke-width="2.200"/>
+    <!-- てん -->
+    <g fill="#17130f">
+      <ellipse cx="100" cy="64" rx="10" ry="9"/>
+      <circle cx="62" cy="98" r="9.500"/><circle cx="138" cy="98" r="9.500"/>
+      <circle cx="80" cy="126" r="12"/><circle cx="120" cy="126" r="12"/>
+      <circle cx="66" cy="154" r="9"/><circle cx="134" cy="154" r="9"/>
+    </g>
+    <ellipse cx="74" cy="80" rx="17" ry="9" transform="rotate(-40 74 80)" fill="url(#shine)"/>
+  </g>
+</svg>

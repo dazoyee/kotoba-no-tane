@@ -17,7 +17,7 @@
   </defs>
   <path d="M30 146c12 6 24 8 38 7l122-30v-8z" fill="#5d6679"/>
   <path d="M84 149l14-3.4M150 133l14-3.4" stroke="#2f343f" stroke-width="5" stroke-linecap="round"/>
-  <path d="M10 136c16-16 40-36 62-54 12-12 24-22 40-24l78 8v52L66 147c-22 1-44-1-54-7-2-1-3-3-2-4z" fill="url(#body)" stroke="#95a0ba" stroke-width="1.3"/>
+  <path d="M10 136c16-16 40-36 62-54 12-12 26-25 46-23l72 7.4v51.6L66 147c-22 1-44-1-54-7-2-1-3-3-2-4z" fill="url(#body)" stroke="#95a0ba" stroke-width="1.3"/>
   <path d="M66 147c-22 1-44-1-54-7 16 2 34 3 52 1l126-29v6z" fill="#8e9ab3" opacity=".55"/>
   <path d="M20 131c16-15 36-31 54-46 11-10 22-19 36-22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
   <path d="M34 130c14-3 30-9 46-16l110-12.5v4.7L82 122c-16 6-32 9-48 8z" fill="url(#blue)"/>
@@ -26,8 +26,8 @@
   <path d="M83 82c7-6 14-10 22-12" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
   <path d="M94 70.5l3 10" stroke="#a9b3c6" stroke-width="1.2"/>
   <path d="M42 114c7-6 15-11 24-14l2 5c-8 3-15 7-21 12z" fill="#fff3b8" stroke="#8e9ab3" stroke-width="1.2"/>
-  <path d="M116 64v66M126 65v63" fill="none" stroke="#a3adc2" stroke-width="1.2"/>
-  <rect x="118.5" y="74" width="5" height="12" rx="2" fill="url(#glass)"/>
+  <path d="M119 62v67M128.5 63v64" fill="none" stroke="#a3adc2" stroke-width="1.2"/>
+  <rect x="121.3" y="74" width="5" height="12" rx="2" fill="url(#glass)"/>
   <g fill="url(#glass)">
     <rect x="132" y="73.8" width="8" height="14" rx="2"/>
     <rect x="143" y="74.4" width="7.5" height="13.2" rx="2"/>

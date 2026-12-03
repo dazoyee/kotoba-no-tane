@@ -18,11 +18,11 @@
   <path d="M92 138c-2 14-2 26 0 38h18c0-12 0-24-2-38zM130 138c0 14 2 26 4 38h-18c-1-12-1-24 0-38z" fill="#4a6226"/>
   <path d="M176 132c8 2 13 7 15 14-9 1-17-2-22-7z" fill="url(#skin)"/>
   <!-- くび・あたま -->
-  <path d="M66 134c-14 4-28 0-38-10-11-1-18-9-18-20 0-13 11-22 24-20 12 2 19 12 19 22 5 6 11 10 17 12z" fill="url(#skin)"/>
+  <path d="M66 134c-14 4-28 0-38-12-12 1-19-5-19-14 0-5 3-10 8-15 7-8 16-11 25-9 10 3 15 12 14 24 4 6 10 10 16 12z" fill="url(#skin)"/>
   <path d="M38 124c6 4 14 7 22 8M44 116c4 4 10 8 16 10" fill="none" stroke="#4a6226" stroke-opacity=".6" stroke-width="1.600" stroke-linecap="round"/>
-  <path d="M11 108c6 3 13 3 20 0" fill="none" stroke="#3d5320" stroke-width="1.800" stroke-linecap="round"/>
-  <circle cx="27" cy="97" r="4" fill="#17130c"/>
-  <circle cx="25.900" cy="95.800" r="1.300" fill="#fff"/>
+  <path d="M10 109c7 3 14 2 21-2" fill="none" stroke="#3d5320" stroke-width="1.800" stroke-linecap="round"/>
+  <circle cx="29" cy="97" r="4" fill="#17130c"/>
+  <circle cx="27.900" cy="95.800" r="1.300" fill="#fff"/>
   <!-- おなかの こうら -->
   <path d="M58 134c22 10 92 10 122 0 0 9-6 15-15 15H74c-9 0-16-6-16-15z" fill="#d6c486"/>
   <!-- あし -->

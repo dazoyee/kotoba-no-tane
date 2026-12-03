@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6f5a"/>
+      <stop offset=".4" stop-color="#e02a22"/>
+      <stop offset="1" stop-color="#9a1414"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2f3fb"/>
+      <stop offset=".5" stop-color="#8fbfd6"/>
+      <stop offset="1" stop-color="#4b7f99"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-color="#9aa2ad"/>
+    </linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb0a0"/>
+      <stop offset=".5" stop-color="#f0362c"/>
+      <stop offset="1" stop-color="#a81216"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#c3c9cf"/>
+      <stop offset="1" stop-color="#7d858d"/>
+    </radialGradient>
+    <linearGradient id="tire" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a4a4d"/>
+      <stop offset="1" stop-color="#17171a"/>
+    </linearGradient>
+  </defs>
+  <rect x="22" y="128" width="166" height="11" fill="#2b2d31"/>
+  <path d="M150 58h30v14h-34z" fill="#555a62"/>
+  <g fill="none" stroke="#7b8490" stroke-linecap="round">
+    <path d="M16 37l166 14M16 47l166 14" stroke-width="3.4"/>
+    <path d="M28 38v10M40 39v10M52 40v10M64 41v10M76 42v10M88 43v10M100 44v10M112 45v10M124 46v10M136 47v10M148 48v10M160 49v10M172 50v10" stroke-width="2"/>
+  </g>
+  <path d="M16 36.3l166 14M16 46.3l166 14" fill="none" stroke="#e9edf1" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="30" y="60" width="18" height="6" fill="#aab1bb"/>
+  <rect x="26" y="52" width="26" height="10" rx="5" fill="url(#lamp)"/>
+  <rect x="31" y="54" width="13" height="2.6" rx="1.3" fill="#fff" opacity=".6"/>
+  <path d="M66 68h118c3 0 5 2 5 5v57H66z" fill="url(#paint)"/>
+  <path d="M12 132v-30c0-5 1-9 3-13l7-17c2-5 6-8 12-8h34v68z" fill="url(#paint)"/>
+  <path d="M25 67c2-1 5-2 9-2h148" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+  <path d="M21 94l6-16c1-3 4-5 7-5h27v21z" fill="url(#glass)"/>
+  <path d="M27 91l5-14c1-2 2-2 4-2h4l-6 16z" fill="#fff" opacity=".4"/>
+  <path d="M14.5 91l6-16c1-2 2-4 3-5l-5 21z" fill="#7fb0c8"/>
+  <path d="M43 73v21" stroke="#c22019" stroke-width="3.4"/>
+  <path d="M43 96v34M66 66v64M19 98c-1 10-1 22 0 32" fill="none" stroke="#7d1010" stroke-opacity=".6" stroke-width="1.4"/>
+  <rect x="31" y="99" width="9" height="3.6" rx="1.8" fill="#f3d7d2"/>
+  <rect x="54" y="99" width="9" height="3.6" rx="1.8" fill="#f3d7d2"/>
+  <rect x="72" y="76" width="36" height="40" rx="2" fill="#4a1a18"/>
+  <g fill="none"><circle cx="90" cy="96" r="14" stroke="#f6e7b6" stroke-width="5"/><circle cx="90" cy="96" r="7.5" stroke="#e3cf93" stroke-width="5"/><circle cx="90" cy="96" r="14" stroke="#b79f5e" stroke-opacity=".5" stroke-width="1" /></g>
+  <circle cx="90" cy="96" r="3" fill="#c3c9cf"/>
+  <rect x="114" y="76" width="32" height="40" rx="2" fill="url(#metal)"/>
+  <rect x="152" y="76" width="31" height="40" rx="2" fill="url(#metal)"/>
+  <path d="M114 82h32M114 88h32M114 94h32M114 100h32M114 106h32M114 112h32M152 82h31M152 88h31M152 94h31M152 100h31M152 106h31M152 112h31" stroke="#8a929d" stroke-opacity=".7" stroke-width="1"/>
+  <path d="M12 121h177" stroke="#fff" stroke-opacity=".9" stroke-width="2.4"/>
+  <path d="M12 106h7c3 0 4 2 4 4.5s-1 4.5-4 4.5h-7z" fill="#ffe9a0"/>
+  <rect x="9" y="124" width="27" height="10" rx="3" fill="url(#metal)"/>
+  <rect x="183" y="122" width="6" height="7" rx="1" fill="#ffb347"/>
+  <path d="M19 136a21 21 0 0 1 42 0zM129 138a21 21 0 0 1 42 0z" fill="#16171a"/>
+  <g>
+    <circle cx="40" cy="145" r="18" fill="url(#tire)"/>
+    <circle cx="40" cy="145" r="10" fill="url(#rim)"/>
+    <circle cx="40" cy="145" r="5" fill="#b3261f"/>
+    <circle cx="40" cy="145" r="2.4" fill="#e9edf1"/>
+  </g>
+  <g>
+    <circle cx="150" cy="145" r="18" fill="url(#tire)"/>
+    <circle cx="150" cy="145" r="10" fill="url(#rim)"/>
+    <circle cx="150" cy="145" r="5" fill="#b3261f"/>
+    <circle cx="150" cy="145" r="2.4" fill="#e9edf1"/>
+  </g>
+</svg>
