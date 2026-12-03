@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skin" cx="38%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#ffdcc0"/>
+      <stop offset=".3" stop-color="#ff94a0"/>
+      <stop offset=".7" stop-color="#ea4c74"/>
+      <stop offset="1" stop-color="#b52753"/>
+    </radialGradient>
+    <linearGradient id="cleft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b3244f" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#b3244f" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dimple" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#a8204a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#a8204a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fca4e"/>
+      <stop offset="1" stop-color="#34802a"/>
+    </linearGradient>
+  </defs>
+  <path d="M96 54c-14-18-42-28-70-22 8 22 38 34 70 22z" fill="#3f8a2c"/>
+  <path d="M100 58c-30-18-80 2-80 50 0 50 44 78 76 82q4 .8 8 0c32-4 76-32 76-82 0-48-50-68-80-50z" fill="url(#skin)"/>
+  <path d="M100 58c26 32 28 90 2 132 44-30 50-94-2-132z" fill="url(#cleft)"/>
+  <path d="M100 60c24 34 26 88 2 130" fill="none" stroke="#b3244f" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="100" cy="60" rx="22" ry="9" fill="url(#dimple)"/>
+  <path d="M97 62c-1-8 0-16 3-24l7 2c-2 7-3 14-3 22z" fill="#6b4a26"/>
+  <path d="M104 52c8-24 38-42 72-36-6 28-38 46-72 36z" fill="url(#leaf)"/>
+  <path d="M106 51c20-8 44-20 68-34" fill="none" stroke="#2a6a20" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

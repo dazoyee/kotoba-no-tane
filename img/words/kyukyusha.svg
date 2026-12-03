@@ -46,7 +46,7 @@
   <path d="M27 96l15-27c1-2 2-3 4-4l-14 31z" fill="#6f9db3"/>
   <rect x="93" y="63" width="36" height="31" rx="3" fill="url(#frost)"/>
   <rect x="139" y="63" width="38" height="31" rx="3" fill="url(#frost)"/>
-  <path d="M19 102h169v11H14.300c.3-4 1.7-8 4.7-11z" fill="url(#band)"/>
+  <path d="M19 102h169v11H14.3c.3-4 1.7-8 4.7-11z" fill="url(#band)"/>
   <path d="M14 118h174" stroke="#d8262c" stroke-width="2.4"/>
   <path d="M88.5 60v80M134 60v80M36 100c-2 12-2 26 0 38" fill="none" stroke="#8c94a8" stroke-opacity=".75" stroke-width="1.4"/>
   <rect x="70" y="97" width="12" height="3.6" rx="1.8" fill="#aab1c0"/>
@@ -60,13 +60,13 @@
   <g>
     <circle cx="50" cy="145" r="18" fill="url(#tire)"/>
     <circle cx="50" cy="145" r="10.5" fill="url(#rim)"/>
-    <g stroke="#6f777f" stroke-width="2.2" stroke-linecap="round"><path d="M50 137v16M42 145h16M44.3 139.300l11.4 11.400M55.7 139.300l-11.4 11.4"/></g>
+    <g stroke="#6f777f" stroke-width="2.2" stroke-linecap="round"><path d="M50 137v16M42 145h16M44.3 139.3l11.4 11.4M55.7 139.3l-11.4 11.4"/></g>
     <circle cx="50" cy="145" r="3.2" fill="#59616a"/>
   </g>
   <g>
     <circle cx="150" cy="145" r="18" fill="url(#tire)"/>
     <circle cx="150" cy="145" r="10.5" fill="url(#rim)"/>
-    <g stroke="#6f777f" stroke-width="2.2" stroke-linecap="round"><path d="M150 137v16M142 145h16M144.3 139.300l11.4 11.400M155.7 139.300l-11.4 11.4"/></g>
+    <g stroke="#6f777f" stroke-width="2.2" stroke-linecap="round"><path d="M150 137v16M142 145h16M144.3 139.3l11.4 11.4M155.7 139.3l-11.4 11.4"/></g>
     <circle cx="150" cy="145" r="3.2" fill="#59616a"/>
   </g>
 </svg>

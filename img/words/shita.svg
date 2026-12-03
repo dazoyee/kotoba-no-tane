@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skin" cx="44%" cy="36%" r="66%">
+      <stop offset="0" stop-color="#fbe0c8"/>
+      <stop offset=".6" stop-color="#f3c9a5"/>
+      <stop offset="1" stop-color="#dca27c"/>
+    </radialGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3938b"/>
+      <stop offset=".45" stop-color="#cc6c69"/>
+      <stop offset="1" stop-color="#e08a84"/>
+    </linearGradient>
+    <radialGradient id="tongue" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f7a3ab"/>
+      <stop offset=".5" stop-color="#ec7584"/>
+      <stop offset="1" stop-color="#c94a60"/>
+    </radialGradient>
+    <linearGradient id="in" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e1d24"/>
+      <stop offset="1" stop-color="#8a2f36"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  <radialGradient id="dent" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d1946e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#d1946e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M100 12c50-2 88 38 88 88s-40 90-88 88c-48 2-88-38-88-88s38-90 88-88z" fill="url(#skin)"/>
+  <ellipse cx="100" cy="34" rx="9" ry="16" fill="url(#dent)"/>
+  <!-- くちびる -->
+  <path d="M38 78c18-18 42-30 54-30 4 0 6 3 8 3s4-3 8-3c12 0 36 12 54 30-8 28-32 44-62 44s-54-16-62-44z" fill="url(#lip)"/>
+  <!-- くちのなか -->
+  <path d="M52 78c14-9 32-14 48-13 16-1 34 4 48 13-8 20-26 32-48 32s-40-12-48-32z" fill="url(#in)"/>
+  <!-- うえのは -->
+  <path d="M62 73c12-6 26-8 38-8s26 2 38 8c-4 7-18 10-38 10s-34-3-38-10z" fill="#fdfbf5"/>
+  <path d="M100 66v17M82 68l1 14M118 68l-1 14" fill="none" stroke="#c9d0d6" stroke-width="1.2"/>
+  <!-- したのかげ -->
+  <path d="M66 100c0 34 4 56 16 66 10 8 30 8 40 0 12-10 16-32 16-66z" fill="#c98566" opacity=".5" transform="translate(3 5)"/>
+  <!-- した -->
+  <path d="M64 96c2-8 18-12 36-12s34 4 36 12c4 28 2 52-10 64-12 11-40 11-52 0-12-12-14-36-10-64z" fill="url(#tongue)"/>
+  <path d="M100 92c1 20 1 38 0 56" fill="none" stroke="#b9405a" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="84" cy="122" rx="12" ry="24" fill="url(#shine)"/>
+  <path d="M40 76c1 3 3 5 6 5M160 76c-1 3-3 5-6 5" fill="none" stroke="#c98566" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

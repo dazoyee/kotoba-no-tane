@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skin" cx="36%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#ff8a5e"/>
+      <stop offset=".45" stop-color="#ea2e1e"/>
+      <stop offset="1" stop-color="#9c1212"/>
+    </radialGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dimple" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#7a0d0d" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#7a0d0d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="calyx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fc446"/>
+      <stop offset="1" stop-color="#2f7a26"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 58c-36-22-88 4-88 52 0 48 42 74 88 74s88-26 88-74c0-48-52-74-88-52z" fill="url(#skin)"/>
+  <ellipse cx="60" cy="100" rx="18" ry="26" transform="rotate(30 60 100)" fill="url(#shine)" opacity=".65"/>
+  <ellipse cx="100" cy="68" rx="40" ry="14" fill="url(#dimple)"/>
+  <g transform="translate(100 60) scale(1.4) translate(-100 -58)">
+    <path d="M100 52c-12-2-28 0-42 8 16 0 28 2 36 4-6 6-16 14-22 24 12-6 22-14 28-20 2 10 6 18 12 26 0-10-2-20-6-28 10 4 22 10 34 12-8-8-18-14-30-18 12-2 26-6 36-14-14 0-28 4-40 6z" fill="url(#calyx)"/>
+    <path d="M98 58l-30 2M97 62l-18 19M102 64l8 22M106 60l28 15M106 56l32-8" fill="none" stroke="#235f1e" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <path d="M94 62c0-14 2-24 7-36l11 3c-4 12-6 22-6 33z" fill="#4c8229"/>
+</svg>

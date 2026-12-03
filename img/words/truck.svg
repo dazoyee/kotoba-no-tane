@@ -44,7 +44,7 @@
   <rect x="45" y="97" width="9" height="3.6" rx="1.8" fill="#cfe2f7"/>
   <path d="M20 70l-8-5" stroke="#2b2d31" stroke-width="2"/>
   <rect x="9" y="57" width="5" height="16" rx="2" fill="#2b2d31"/>
-  <path d="M12 108h7c3 0 4 2 4 4.500s-1 4.5-4 4.500h-7z" fill="#ffe9a0"/>
+  <path d="M12 108h7c3 0 4 2 4 4.5s-1 4.5-4 4.5h-7z" fill="#ffe9a0"/>
   <rect x="9" y="123" width="27" height="10" rx="3" fill="url(#metal)"/>
   <path d="M22 134a20 20 0 0 1 40 0z" fill="#16171a"/>
   <rect x="80" y="132" width="34" height="15" rx="4" fill="url(#metal)"/>

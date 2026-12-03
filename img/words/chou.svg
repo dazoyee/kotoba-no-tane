@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b302a"/>
+      <stop offset="1" stop-color="#17120f"/>
+    </linearGradient>
+    <linearGradient id="yel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6ae"/>
+      <stop offset="1" stop-color="#f2cc48"/>
+    </linearGradient>
+    <linearGradient id="bod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b5a48"/>
+      <stop offset="1" stop-color="#1f1814"/>
+    </linearGradient>
+  </defs>
+  <!-- ひだりの はね -->
+  <g>
+    <path d="M98 88C80 60 50 28 18 24c-8 10-6 36 6 56 12 16 40 22 74 14z" fill="url(#dark)"/>
+    <path d="M98 94c-26 2-52 10-62 30-6 14 0 30 12 40 8 6 16 10 22 20 2 4 6 4 6-2 0-8 2-14 8-20 10-12 16-36 14-68z" fill="url(#dark)"/>
+    <path d="M94 86C78 62 54 38 30 34c-4 8-2 26 6 40 10 10 32 14 58 12z" fill="url(#yel)"/>
+    <path d="M94 98c-22 2-42 10-50 26-4 10 0 20 8 28 10-4 22-6 34-6 6-14 10-30 8-48z" fill="url(#yel)"/>
+    <g fill="none" stroke="#231c18" stroke-linecap="round">
+      <path d="M96 88L34 40M96 88L31 58M96 88L38 74M94 98l-48 34M94 98l-36 52M94 98l-20 49" stroke-width="2.400"/>
+      <path d="M72 50l-10 22M56 40l-8 20" stroke-width="6"/>
+    </g>
+    <g fill="#f6dc6a"><circle cx="20.500" cy="36" r="2.800"/><circle cx="19.500" cy="48" r="2.800"/><circle cx="21" cy="60" r="2.800"/><circle cx="25" cy="71" r="2.800"/></g>
+    <g fill="#5b9be8"><ellipse cx="43" cy="150" rx="4" ry="3"/><ellipse cx="52" cy="160" rx="4" ry="3"/><ellipse cx="64" cy="165" rx="4" ry="3"/></g>
+    <circle cx="86" cy="156" r="5" fill="#e8641e"/>
+  </g>
+  <!-- みぎの はね -->
+  <g transform="matrix(-1 0 0 1 200 0)">
+    <path d="M98 88C80 60 50 28 18 24c-8 10-6 36 6 56 12 16 40 22 74 14z" fill="url(#dark)"/>
+    <path d="M98 94c-26 2-52 10-62 30-6 14 0 30 12 40 8 6 16 10 22 20 2 4 6 4 6-2 0-8 2-14 8-20 10-12 16-36 14-68z" fill="url(#dark)"/>
+    <path d="M94 86C78 62 54 38 30 34c-4 8-2 26 6 40 10 10 32 14 58 12z" fill="url(#yel)"/>
+    <path d="M94 98c-22 2-42 10-50 26-4 10 0 20 8 28 10-4 22-6 34-6 6-14 10-30 8-48z" fill="url(#yel)"/>
+    <g fill="none" stroke="#231c18" stroke-linecap="round">
+      <path d="M96 88L34 40M96 88L31 58M96 88L38 74M94 98l-48 34M94 98l-36 52M94 98l-20 49" stroke-width="2.400"/>
+      <path d="M72 50l-10 22M56 40l-8 20" stroke-width="6"/>
+    </g>
+    <g fill="#f6dc6a"><circle cx="20.500" cy="36" r="2.800"/><circle cx="19.500" cy="48" r="2.800"/><circle cx="21" cy="60" r="2.800"/><circle cx="25" cy="71" r="2.800"/></g>
+    <g fill="#5b9be8"><ellipse cx="43" cy="150" rx="4" ry="3"/><ellipse cx="52" cy="160" rx="4" ry="3"/><ellipse cx="64" cy="165" rx="4" ry="3"/></g>
+    <circle cx="86" cy="156" r="5" fill="#e8641e"/>
+  </g>
+  <!-- しょっかく・からだ -->
+  <path d="M98 66c-5-14-11-24-20-32M102 66c5-14 11-24 20-32" fill="none" stroke="#231c18" stroke-width="1.800" stroke-linecap="round"/>
+  <circle cx="78" cy="34" r="2.600" fill="#231c18"/><circle cx="122" cy="34" r="2.600" fill="#231c18"/>
+  <ellipse cx="100" cy="104" rx="5.500" ry="30" fill="url(#bod)"/>
+  <ellipse cx="100" cy="86" rx="7.500" ry="14" fill="url(#bod)"/>
+  <circle cx="100" cy="69" r="6" fill="url(#bod)"/>
+  <path d="M98 78c-1 14-1 34 0 50" fill="none" stroke="#a8957c" stroke-opacity=".6" stroke-width="1.600" stroke-linecap="round"/>
+</svg>

@@ -28,7 +28,7 @@
       <stop offset="1" stop-color="#a35a44"/>
     </radialGradient>
   </defs>
-  <path d="M100 12c34 0 56 26 64 62 16 20 26 44 22 70-6 30-44 46-86 44-42 2-80-14-86-44-4-26 6-50 22-70 8-36 30-62 64-62z" fill="url(#skin)"/>
+  <path d="M100 12c40 0 70 30 80 76 10 52-28 100-80 100S10 140 20 88c10-46 40-76 80-76z" fill="url(#skin)"/>
   <ellipse cx="44" cy="128" rx="28" ry="24" fill="url(#blush)"/>
   <ellipse cx="156" cy="128" rx="28" ry="24" fill="url(#blush)"/>
   <!-- はなの下のかげ -->

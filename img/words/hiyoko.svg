@@ -23,7 +23,7 @@
   <path d="M58 112c0-22 22-38 54-38 36 0 62 22 62 48 0 28-26 46-62 46-32 0-54-22-54-56z" fill="url(#fluff)"/>
   <path d="M104 114c18-7 42 0 52 16-12 15-38 17-52 4-6-6-6-14 0-20z" fill="url(#wing)"/>
   <path d="M112 122c12-2 24 2 34 9M110 130c10 0 20 3 28 8" fill="none" stroke="#b97a06" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>
-  <ellipse cx="84" cy="112" rx="34" ry="12" fill="#d9930a" opacity=".3"/>
+  <ellipse cx="92" cy="112" rx="26" ry="10" fill="#d9930a" opacity=".3"/>
   <!-- あたま -->
   <path d="M66 36c0-7 3-11 8-13 0 4 2 8 5 10 1-5 4-8 9-9-1 5 0 10 3 14z" fill="#ffe24a"/>
   <circle cx="76" cy="72" r="40" fill="url(#fluff)"/>

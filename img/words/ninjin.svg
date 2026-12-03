@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="root" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb65c"/>
+      <stop offset=".4" stop-color="#f6821e"/>
+      <stop offset="1" stop-color="#bf4d0b"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ed050"/>
+      <stop offset="1" stop-color="#2f7d28"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(38 100 100)">
+    <g stroke-linejoin="round" stroke-width="3">
+      <g transform="rotate(-26 100 58) translate(8 8) scale(.92)">
+        <path d="M100 60l-4-14-14-8 9-3-12-12 11-1-8-13 12 3 6-14 6 14 12-3-8 13 11 1-12 12 9 3-14 8z" fill="#3f8f2e" stroke="#3f8f2e"/>
+      </g>
+      <g transform="rotate(26 100 58) translate(8 8) scale(.92)">
+        <path d="M100 60l-4-14-14-8 9-3-12-12 11-1-8-13 12 3 6-14 6 14 12-3-8 13 11 1-12 12 9 3-14 8z" fill="#2f7d28" stroke="#2f7d28"/>
+      </g>
+      <path d="M100 62l-5-18-16-9 10-4-14-14 13-1-9-15 14 4 7-17 7 17 14-4-9 15 13 1-14 14 10 4-16 9z" fill="url(#leaf)" stroke="#5fae3a"/>
+    </g>
+    <path d="M100 58V4M100 58L74 10M100 58l26-48" fill="none" stroke="#2a6a20" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M100 54c20-2 34 6 34 20 0 36-18 96-30 126q-4 6-7 0c-13-30-31-90-31-126 0-14 14-22 34-20z" fill="url(#root)"/>
+    <path d="M70 88q10 5 20 3M112 104q10 2 18-2M76 122q8 4 16 3M104 140q8 1 14-2M86 158q6 3 12 2M98 178q4 1 8 0" fill="none" stroke="#a84208" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M80 72c0 30 8 68 17 100" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="100" cy="60" rx="18" ry="5" fill="#a84208" opacity=".35"/>
+  </g>
+</svg>

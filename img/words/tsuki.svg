@@ -13,7 +13,7 @@
       <path d="M130 18A86 86 0 1 0 130 182A90 90 0 0 1 130 18z"/>
     </clipPath>
   </defs>
-  <g transform="rotate(-18 100 100) translate(22 0)">
+  <g transform="translate(-6.8 8.1) rotate(-18 100 100) translate(22 0)">
     <path d="M130 18A86 86 0 1 0 130 182A90 90 0 0 1 130 18z" fill="url(#moon)" stroke="#cf9a1e" stroke-width="4" stroke-linejoin="round"/>
     <g clip-path="url(#cut)">
       <path d="M130 182A86 86 0 0 1 22 132C40 164 84 182 130 182z" fill="#d79f1f" opacity=".3"/>

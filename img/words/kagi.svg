@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="gold" x1="0" y1=".2" x2="1" y2=".8">
+      <stop offset="0" stop-color="#fff4b0"/>
+      <stop offset=".4" stop-color="#f3c22e"/>
+      <stop offset="1" stop-color="#a66d0a"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe98a"/>
+      <stop offset=".45" stop-color="#ecb828"/>
+      <stop offset="1" stop-color="#96610a"/>
+    </linearGradient>
+    <linearGradient id="bit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9b424"/>
+      <stop offset="1" stop-color="#9a650a"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(35 100 100) translate(-10 -10) scale(1.1)">
+    <path d="M146 104v21h9v-8h7v12h9v-10h7v7h8v-22z" fill="url(#bit)"/>
+    <rect x="62" y="93" width="128" height="14" rx="4.500" fill="url(#shaft)"/>
+    <path d="M80 96h104" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.600" stroke-linecap="round"/>
+    <path d="M80 101.500h100" fill="none" stroke="#8a5a08" stroke-opacity=".45" stroke-width="1.400"/>
+    <path fill-rule="evenodd" d="M40 68a32 32 0 1 0 .1 0zM35 86a14 14 0 1 0 .1 0z" fill="url(#gold)"/>
+    <circle cx="35" cy="100" r="14.800" fill="none" stroke="#8a5a08" stroke-opacity=".55" stroke-width="1.800"/>
+    <path d="M13.500 96a27 27 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 116a27 27 0 0 1-26 11" fill="none" stroke="#7d5006" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+    <rect x="66" y="89" width="9" height="22" rx="3" fill="url(#shaft)"/>
+    <rect x="78" y="91" width="4" height="18" rx="2" fill="url(#shaft)"/>
+  </g>
+</svg>
