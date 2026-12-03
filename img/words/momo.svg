@@ -20,7 +20,7 @@
     </linearGradient>
   </defs>
   <path d="M96 54c-14-18-42-28-70-22 8 22 38 34 70 22z" fill="#3f8a2c"/>
-  <path d="M100 58c-30-18-80 2-80 50 0 50 44 78 76 82q4 .8 8 0c32-4 76-32 76-82 0-48-50-68-80-50z" fill="url(#skin)"/>
+  <path d="M100 58c-30-18-80 2-80 50 0 56 38 81 76 82q4 1.5 8 0c38-1 76-26 76-82 0-48-50-68-80-50z" fill="url(#skin)"/>
   <path d="M100 58c26 32 28 90 2 132 44-30 50-94-2-132z" fill="url(#cleft)"/>
   <path d="M100 60c24 34 26 88 2 130" fill="none" stroke="#b3244f" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
   <ellipse cx="100" cy="60" rx="22" ry="9" fill="url(#dimple)"/>

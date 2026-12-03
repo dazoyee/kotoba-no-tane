@@ -23,16 +23,16 @@
   <path d="M100 56c18-14 54-16 82-8v104c-28-8-64-6-82 8z" fill="url(#pr)"/>
   <path d="M28 60c18-7 42-6 62 3v56c-20-9-44-10-62-3z" fill="#bfe6f7"/>
   <path d="M28 101c16-16 38-12 62 6v12c-20-9-44-10-62-3z" fill="#69ba55"/>
-  <circle cx="73" cy="76" r="8.500" fill="#ffc93a"/>
+  <circle cx="73" cy="76" r="8.5" fill="#ffc93a"/>
   <path d="M40 104c0-10 14-10 14 0 0 8-14 8-14 0z" fill="#ee4d5a"/>
   <path d="M47 97c1-5 5-7 9-6-1 4-4 7-9 6z" fill="#3f8a2c"/>
-  <g fill="none" stroke="#b5aa93" stroke-width="3.200" stroke-linecap="round">
+  <g fill="none" stroke="#b5aa93" stroke-width="3.2" stroke-linecap="round">
     <path d="M30 129c16-6 40-5 60 3M30 140c14-5 28-5 42-2"/>
     <path d="M110 64c20-9 44-10 62-5M110 75c20-9 44-10 62-5M110 86c18-8 34-9 48-7"/>
   </g>
   <path d="M110 103c20-9 44-10 62-5v44c-18-5-42-4-62 5z" fill="#ffe6b0"/>
-  <circle cx="129" cy="121" r="11.500" fill="#f58a2a"/>
+  <circle cx="129" cy="121" r="11.5" fill="#f58a2a"/>
   <path d="M143 134l11-25 12 22z" fill="#4c9be0"/>
   <path d="M100 56v104" fill="none" stroke="#9c927a" stroke-width="1.6"/>
-  <path d="M22 54c24-6 54-4 72 6" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/>
+  <path d="M22 54c24-6 54-4 72 6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
 </svg>

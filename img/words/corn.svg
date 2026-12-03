@@ -14,7 +14,7 @@
       <stop offset=".4" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#9a5206" stop-opacity=".6"/>
     </linearGradient>
-    <clipPath id="cob"><path d="M100 10c20 0 34 32 34 76 0 34-5 64-13 88H79c-8-24-13-54-13-88 0-44 14-76 34-76z"/></clipPath>
+    <clipPath id="cob"><path d="M100 10c22 0 38 32 38 76 0 34-5 64-13 88H75c-8-24-13-54-13-88 0-44 16-76 38-76z"/></clipPath>
   </defs>
   <path d="M96 190C54 178 24 134 14 68c34 20 60 52 74 92z" fill="url(#husk)"/>
   <path d="M104 190c42-12 72-56 82-122-34 20-60 52-74 92z" fill="url(#huskR)"/>
@@ -22,10 +22,10 @@
   <g clip-path="url(#cob)">
     <path d="M60 0h80v180H60z" fill="#d18a0c"/>
     <g fill="none" stroke-linecap="round" stroke="#ffd640" stroke-width="12.4" stroke-dasharray=".1 12.8">
-      <path d="M100 16v160M107 18c6 24 6.5 60 6.5 158M93 18c-6 24-6.5 60-6.5 158M113 24c12 20 13.5 60 13.5 152M87 24c-12 20-13.5 60-13.5 152"/>
+      <path d="M100 16v160M107 18c6 24 6 60 6 158M93 18c-6 24-6 60-6 158M113 24c12 20 13 60 13 152M87 24c-12 20-13 60-13 152M118 36c16 18 19.5 60 19.5 140M82 36c-16 18-19.5 60-19.5 140"/>
     </g>
     <g fill="none" stroke-linecap="round" stroke="#fff5b0" stroke-opacity=".75" stroke-width="4.5" stroke-dasharray=".1 12.8" transform="translate(-2.2 -2.2)">
-      <path d="M100 16v160M107 18c6 24 6.5 60 6.5 158M93 18c-6 24-6.5 60-6.5 158M113 24c12 20 13.5 60 13.5 152M87 24c-12 20-13.5 60-13.5 152"/>
+      <path d="M100 16v160M107 18c6 24 6 60 6 158M93 18c-6 24-6 60-6 158M113 24c12 20 13 60 13 152M87 24c-12 20-13 60-13 152M118 36c16 18 19.5 60 19.5 140M82 36c-16 18-19.5 60-19.5 140"/>
     </g>
     <path d="M60 0h80v180H60z" fill="url(#round)"/>
   </g>

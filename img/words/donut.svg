@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="dough" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#f7cf8a"/>
+      <stop offset=".6" stop-color="#dfa654"/>
+      <stop offset="1" stop-color="#ab6c28"/>
+    </radialGradient>
+    <radialGradient id="choc" cx="36%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#8a5230"/>
+      <stop offset=".5" stop-color="#5a2f16"/>
+      <stop offset="1" stop-color="#2c1408"/>
+    </radialGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M12 102a88 72 0 1 0 176 0 88 72 0 1 0-176 0zM77 97a23 10 0 1 0 46 0 23 10 0 1 0-46 0z" fill="url(#dough)"/>
+  <path d="M22 122q22 44 78 44t78-44" fill="none" stroke="#fbe3b0" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  <path fill-rule="evenodd" d="M72 90a28 16 0 1 0 56 0 28 16 0 1 0-56 0zM77 97a23 10 0 1 0 46 0 23 10 0 1 0-46 0z" fill="#8a5220" opacity=".75"/>
+  <path fill-rule="evenodd" d="M178.1 96C179 101.3 173.8 107.5 170.4 112.6C167 117.7 162.4 122.2 157.7 126.4C152.9 130.7 148 134.8 142.1 138C136.2 141.2 129.2 143.2 122.2 145.6C115.2 148.1 107.4 152.7 100 152.8C92.6 152.9 84 149.1 77.6 146.1C71.1 143.1 68 137.5 61.3 134.7C54.6 131.9 43.3 132.6 37.4 129C31.6 125.4 27.2 118.9 26.3 113.4C25.4 107.9 31.2 101.6 32.1 96C33 90.4 30.3 85.2 31.5 79.8C32.8 74.5 35.4 68.7 39.5 64.1C43.7 59.5 50 55.5 56.3 52.3C62.5 49.1 69.8 45.7 77.1 44.8C84.4 43.9 92.4 46.7 100 46.8C107.6 46.9 114.9 44.9 122.7 45.3C130.6 45.6 141.6 45.4 147.1 48.9C152.6 52.5 152.5 61.4 155.6 66.7C158.6 72 161.4 75.7 165.2 80.6C168.9 85.5 177.2 90.7 178.1 96zM72 90a28 16 0 1 0 56 0 28 16 0 1 0-56 0z" fill="url(#choc)"/>
+  <path d="M38 84q10-26 44-36" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+  <path d="M94 116q14 6 30-2" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+  <path d="M128 92a28 16 0 0 0-56 0" fill="none" stroke="#2c1408" stroke-opacity=".5" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-width="4.2">
+    <path stroke="#ff8fb0" d="M64 66l6 3M140 72l5-4M118 130l6 2M50 110l5 3"/>
+    <path stroke="#fff3d6" d="M100 56l6-2M154 100l3 6M76 128l6-3M132 110l5 3"/>
+    <path stroke="#ffd54a" d="M84 70l3-5M150 86l6 1M96 138l6 1M44 92l5-3"/>
+    <path stroke="#7fd0e8" d="M122 60l5 4M62 118l3 5M142 124l5-3M56 78l2 6"/>
+  </g>
+</svg>

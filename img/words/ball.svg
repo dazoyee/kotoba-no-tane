@@ -14,11 +14,12 @@
       <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="c"><circle cx="100" cy="100" r="86"/></clipPath>
   </defs>
   <circle cx="100" cy="100" r="86" fill="url(#white)"/>
   <path d="M96 71.3L91.9 42.6M117.4 30.1Q136.1 32 148.2 46.5M126.1 87.3L152.1 74.6M171.8 95Q175.8 113.4 165.8 129.3M120.1 120.9L140.3 141.7M127 166.8Q110.7 176.3 92.5 171.6M86.4 125.6L72.8 151.2M44.8 146.3Q30.8 133.8 29.6 115M71.4 95L42.9 89.9M38.9 61.8Q46.5 44.6 64 37.6" fill="none" stroke="#7b8296" stroke-width="2" stroke-linecap="round"/>
-  <path d="M96 71.3L126.1 87.3L120.1 120.9L86.4 125.6L71.4 95zM91.9 42.6L117.4 30.1L106 14.2A86 86 0 0 0 70.6 19.2L64 37.6zM152.1 74.6L171.8 95L183.4 79.2A86 86 0 0 0 167.8 47.1L148.2 46.5zM140.3 141.7L127 166.8L145.6 172.9A86 86 0 0 0 171.3 148.1L165.8 129.3zM72.8 151.2L44.8 146.3L44.7 165.9A86 86 0 0 0 76.3 182.7L92.5 171.6zM42.9 89.9L38.9 61.8L20.3 67.8A86 86 0 0 0 14.1 103L29.6 115z" fill="#26282f" stroke="#26282f" stroke-width="3" stroke-linejoin="round"/>
+  <path clip-path="url(#c)" d="M96 71.3L126.1 87.3L120.1 120.9L86.4 125.6L71.4 95zM91.9 42.6L117.4 30.1L106 14.2A86 86 0 0 0 70.6 19.2L64 37.6zM152.1 74.6L171.8 95L183.4 79.2A86 86 0 0 0 167.8 47.1L148.2 46.5zM140.3 141.7L127 166.8L145.6 172.9A86 86 0 0 0 171.3 148.1L165.8 129.3zM72.8 151.2L44.8 146.3L44.7 165.9A86 86 0 0 0 76.3 182.7L92.5 171.6zM42.9 89.9L38.9 61.8L20.3 67.8A86 86 0 0 0 14.1 103L29.6 115z" fill="#26282f" stroke="#26282f" stroke-width="3" stroke-linejoin="round"/>
   <circle cx="100" cy="100" r="86" fill="url(#shade)"/>
-  <circle cx="100" cy="100" r="85.200" fill="none" stroke="#6f7790" stroke-opacity=".7" stroke-width="1.600"/>
+  <circle cx="100" cy="100" r="85.2" fill="none" stroke="#6f7790" stroke-opacity=".7" stroke-width="1.6"/>
   <ellipse cx="64" cy="56" rx="20" ry="13" transform="rotate(-35 64 56)" fill="url(#shine)"/>
 </svg>

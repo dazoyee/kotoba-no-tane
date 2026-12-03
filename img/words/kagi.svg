@@ -17,12 +17,12 @@
   </defs>
   <g transform="rotate(35 100 100) translate(-10 -10) scale(1.1)">
     <path d="M146 104v21h9v-8h7v12h9v-10h7v7h8v-22z" fill="url(#bit)"/>
-    <rect x="62" y="93" width="128" height="14" rx="4.500" fill="url(#shaft)"/>
-    <path d="M80 96h104" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.600" stroke-linecap="round"/>
-    <path d="M80 101.500h100" fill="none" stroke="#8a5a08" stroke-opacity=".45" stroke-width="1.400"/>
+    <rect x="62" y="93" width="128" height="14" rx="4.5" fill="url(#shaft)"/>
+    <path d="M80 96h104" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M80 101.5h100" fill="none" stroke="#8a5a08" stroke-opacity=".45" stroke-width="1.4"/>
     <path fill-rule="evenodd" d="M40 68a32 32 0 1 0 .1 0zM35 86a14 14 0 1 0 .1 0z" fill="url(#gold)"/>
-    <circle cx="35" cy="100" r="14.800" fill="none" stroke="#8a5a08" stroke-opacity=".55" stroke-width="1.800"/>
-    <path d="M13.500 96a27 27 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="35" cy="100" r="14.8" fill="none" stroke="#8a5a08" stroke-opacity=".55" stroke-width="1.8"/>
+    <path d="M13.5 96a27 27 0 0 1 30-23" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
     <path d="M62 116a27 27 0 0 1-26 11" fill="none" stroke="#7d5006" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
     <rect x="66" y="89" width="9" height="22" rx="3" fill="url(#shaft)"/>
     <rect x="78" y="91" width="4" height="18" rx="2" fill="url(#shaft)"/>
