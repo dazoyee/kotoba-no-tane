@@ -18,7 +18,8 @@
       <stop offset="1" stop-color="#d9688a"/>
     </linearGradient>
   </defs>
-  <path d="M174 92c8-5 15 1 11 8-4 6-11 1-7-4 3-3 9 0 10 7" fill="none" stroke="#e06f8e" stroke-width="4.500" stroke-linecap="round"/>
+  <g transform="translate(1 -12)">
+  <path d="M174 92c8-5 15 1 11 8-4 6-11 1-7-4 3-3 9 0 10 7" fill="none" stroke="#e06f8e" stroke-width="4.5" stroke-linecap="round"/>
   <path d="M88 136v30h14l3-30zM122 136l2 30h14l1-30z" fill="url(#far)"/>
   <path d="M88 166h14v6H88zM124 166h14v6h-14z" fill="#8a4a5a"/>
   <path d="M52 70c26-16 82-16 112 0 18 12 22 44 8 62-8 10-24 12-44 12H76c-20 0-32-10-36-28-2-16 2-36 12-46z" fill="url(#skin)"/>
@@ -26,14 +27,15 @@
   <path d="M65 166h16v6H65zM143 166h16v6h-16z" fill="#8a4a5a"/>
   <path d="M92 142c12 4 28 4 42 0" fill="none" stroke="#c95c7c" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
   <path d="M96 66c16-4 36-4 52 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
-  <path d="M38 76c-6-6-8-14-6-22 8 2 14 8 16 16z" fill="#cf6584"/>
+  <path d="M38 76c-5-5-6-11-4-17 7 2 12 7 13 13z" fill="#cf6584"/>
   <path d="M74 70c-14-8-32-6-42 4-6 6-9 12-10 18h-6c-3 0-4 2-4 5v12c0 3 2 5 5 5h8c6 8 18 14 32 12 14-2 26-12 28-28 1-12-3-22-11-28z" fill="url(#head)"/>
-  <ellipse cx="15.500" cy="103" rx="6" ry="11.500" fill="#e87f98"/>
-  <ellipse cx="14.500" cy="98.500" rx="1.700" ry="2.800" fill="#a8456a"/>
-  <ellipse cx="14.500" cy="107.500" rx="1.700" ry="2.800" fill="#a8456a"/>
-  <path d="M26 115c5 2 10 2 15-1" fill="none" stroke="#c0587a" stroke-width="1.500" stroke-linecap="round"/>
-  <path d="M58 78c-12-6-18-18-16-30 14 0 26 8 32 22z" fill="url(#ear)"/>
-  <path d="M56 72c-7-5-10-12-10-19" fill="none" stroke="#fbc0cc" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="40" cy="90" r="3.200" fill="#2a1a1a"/>
+  <ellipse cx="15.5" cy="103" rx="6" ry="11.5" fill="#e87f98"/>
+  <ellipse cx="14.5" cy="98.5" rx="1.7" ry="2.8" fill="#a8456a"/>
+  <ellipse cx="14.5" cy="107.5" rx="1.7" ry="2.8" fill="#a8456a"/>
+  <path d="M26 114.5c5 1.5 10 1.5 14 .5" fill="none" stroke="#c0587a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M58 78c-8-5-12-14-10-24 10 1 19 8 24 18z" fill="url(#ear)"/>
+  <path d="M57 73c-4-4-6-9-6-14" fill="none" stroke="#fbc0cc" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="90" r="3.2" fill="#2a1a1a"/>
   <circle cx="39" cy="89" r="1" fill="#fff"/>
+  </g>
 </svg>

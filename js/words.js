@@ -119,7 +119,7 @@ export const CATEGORIES = [
   {
     id: 'body',
     name: 'からだ',
-    icon: 'words/te',
+    icon: 'words/kao',
     color: '#F8BBD0',
     words: [
       w('me', 'め', 'よーく みえるね', '目'),
