@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fluff" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#fff59a"/>
+      <stop offset=".5" stop-color="#ffdc32"/>
+      <stop offset="1" stop-color="#e59f0a"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#ffd42a"/>
+      <stop offset="1" stop-color="#d9930a"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#dc6a12"/>
+    </linearGradient>
+  </defs>
+  <!-- あし -->
+  <g fill="none" stroke="#e8851c" stroke-width="5" stroke-linecap="round">
+    <path d="M100 160l-3 23M97 183l-15 4M97 183l-12-6M97 183l11 4M126 162v21M126 183l-15 4M126 183l-12-6M126 183l11 4"/>
+  </g>
+  <!-- からだ -->
+  <path d="M164 106c8-8 16-11 22-9-2 10-8 18-16 23z" fill="#f0b414"/>
+  <path d="M58 112c0-22 22-38 54-38 36 0 62 22 62 48 0 28-26 46-62 46-32 0-54-22-54-56z" fill="url(#fluff)"/>
+  <path d="M104 114c18-7 42 0 52 16-12 15-38 17-52 4-6-6-6-14 0-20z" fill="url(#wing)"/>
+  <path d="M112 122c12-2 24 2 34 9M110 130c10 0 20 3 28 8" fill="none" stroke="#b97a06" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="84" cy="112" rx="34" ry="12" fill="#d9930a" opacity=".3"/>
+  <!-- あたま -->
+  <path d="M66 36c0-7 3-11 8-13 0 4 2 8 5 10 1-5 4-8 9-9-1 5 0 10 3 14z" fill="#ffe24a"/>
+  <circle cx="76" cy="72" r="40" fill="url(#fluff)"/>
+  <!-- くちばし -->
+  <path d="M41 66l-19 11 19 9c4-5 4-14 0-20z" fill="url(#beak)"/>
+  <path d="M24 77l17 1" fill="none" stroke="#b5520c" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- め -->
+  <circle cx="60" cy="64" r="5.600" fill="#22160e"/>
+  <circle cx="58.300" cy="62.200" r="1.900" fill="#fff"/>
+</svg>

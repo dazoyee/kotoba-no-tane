@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="peel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7a6"/>
+      <stop offset=".45" stop-color="#fbd836"/>
+      <stop offset="1" stop-color="#dc9a10"/>
+    </linearGradient>
+    <linearGradient id="peelB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe772"/>
+      <stop offset=".5" stop-color="#f0c022"/>
+      <stop offset="1" stop-color="#c9850c"/>
+    </linearGradient>
+    <linearGradient id="crown" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a68a3a"/>
+      <stop offset="1" stop-color="#4f3a14"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(150 30) rotate(29) scale(.9) translate(-150 -30)">
+    <path d="M140 30l14-2c4 16 10 24 12 38 10 46-26 98-94 118-6 2-12-3-8-8 40-20 64-60 68-106 1-16 6-26 8-40z" fill="url(#peelB)"/>
+    <path d="M138 76c-4 40-26 72-60 92" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="66" cy="180.5" rx="5" ry="3.8" fill="#4a3210"/>
+  </g>
+  <g transform="rotate(14 150 30)">
+    <path d="M140 30l14-2c4 16 10 24 12 38 10 46-26 98-94 118-6 2-12-3-8-8 40-20 64-60 68-106 1-16 6-26 8-40z" fill="url(#peelB)"/>
+    <path d="M158 52c8 52-24 102-90 128l4 4c68-20 104-72 94-118-2-8-5-14-8-14z" fill="#b97a08" opacity=".3"/>
+    <path d="M138 76c-4 40-26 72-60 92" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="66" cy="180.5" rx="5" ry="3.8" fill="#4a3210"/>
+  </g>
+  <path d="M140 30l14-2c4 16 10 24 12 38 10 46-26 98-94 118-6 2-12-3-8-8 40-20 64-60 68-106 1-16 6-26 8-40z" fill="url(#peel)"/>
+  <path d="M158 52c8 52-24 102-90 128l4 4c68-20 104-72 94-118-2-8-5-14-8-14z" fill="#c2800a" opacity=".32"/>
+  <path d="M158 52c8 52-24 102-90 128" fill="none" stroke="#b97a08" stroke-opacity=".45" stroke-width="1.4"/>
+  <path d="M139 76c-4 40-26 72-60 92" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="66" cy="180.5" rx="5" ry="3.8" fill="#4a3210"/>
+  <path d="M128 40c4-10 8-18 8-24l22-4c2 8 4 18 2 30-10 6-22 6-32-2z" fill="url(#crown)"/>
+  <path d="M136 16l22-4c1 3 1 5 1 7l-23 3z" fill="#3a2a0e"/>
+</svg>

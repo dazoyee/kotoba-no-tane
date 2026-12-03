@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skin" cx="44%" cy="38%" r="64%">
+      <stop offset="0" stop-color="#fbe0c8"/>
+      <stop offset=".6" stop-color="#f3c9a5"/>
+      <stop offset="1" stop-color="#dca27c"/>
+    </radialGradient>
+    <linearGradient id="up" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e28a82"/>
+      <stop offset="1" stop-color="#c25a58"/>
+    </linearGradient>
+    <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9706b"/>
+      <stop offset=".4" stop-color="#ee968e"/>
+      <stop offset="1" stop-color="#cf6a66"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M100 32c52-2 90 28 90 68s-40 68-90 66c-50 2-90-26-90-66s38-70 90-68z" fill="url(#skin)"/>
+  <!-- にんちゅう -->
+  <path d="M92 46c0 10-1 20-3 30M108 46c0 10 1 20 3 30" fill="none" stroke="#dca27c" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  <!-- したくちびるの下のかげ -->
+  <ellipse cx="100" cy="141" rx="34" ry="7" fill="#dca27c" opacity=".6"/>
+  <!-- うわくちびる -->
+  <path d="M42 99c18-8 34-22 48-22 5 0 7 4 10 4s5-4 10-4c14 0 30 14 48 22-18 5-38 2-58 4-20-2-40 1-58-4z" fill="url(#up)"/>
+  <!-- したくちびる -->
+  <path d="M42 99c18 5 38 2 58 4 20-2 40 1 58-4-14 22-34 33-58 33s-44-11-58-33z" fill="url(#low)"/>
+  <ellipse cx="88" cy="116" rx="24" ry="7" fill="url(#shine)"/>
+  <path d="M74 86c8-5 14-6 20-5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+  <!-- あわせめ -->
+  <path d="M40 98c20 6 40 3 60 5 20-2 40 1 60-5" fill="none" stroke="#9a4444" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M38 96c1 3 3 5 6 5M162 96c-1 3-3 5-6 5" fill="none" stroke="#c98566" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</svg>

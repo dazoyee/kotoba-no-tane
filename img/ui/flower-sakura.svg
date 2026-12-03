@@ -12,19 +12,19 @@
       <stop offset="1" stop-color="#b02a62" stop-opacity=".22"/>
     </radialGradient>
     <clipPath id="sc">
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(72 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(144 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(216 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(288 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(72 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(144 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(216 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(288 100 100)"/>
     </clipPath>
   </defs>
   <g fill="url(#sk)" stroke="#e989ad" stroke-width="2" stroke-linejoin="round">
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(72 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(144 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(216 100 100)"/>
-    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(288 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(72 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(144 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(216 100 100)"/>
+    <path d="M100 100C74 82 62 46 84 20q8-8 16 6 8-14 16-6c22 26 10 62-16 80z" transform="rotate(288 100 100)"/>
   </g>
   <circle cx="100" cy="100" r="90" fill="url(#sl)" clip-path="url(#sc)"/>
   <g stroke="#d43a74" stroke-width="2.5" stroke-linecap="round">

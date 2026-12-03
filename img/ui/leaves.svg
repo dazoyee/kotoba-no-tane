@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="la" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b5e36a"/>
+      <stop offset=".55" stop-color="#6cbb3c"/>
+      <stop offset="1" stop-color="#3a8a2a"/>
+    </linearGradient>
+    <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8ccc50"/>
+      <stop offset="1" stop-color="#2a7424"/>
+    </linearGradient>
+    <linearGradient id="st" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8fd052"/>
+      <stop offset="1" stop-color="#3f8a2c"/>
+    </linearGradient>
+  </defs>
+  <path d="M94 194c3-40 3-84 0-124h12c-3 40-3 84 0 124z" fill="url(#st)"/>
+  <path d="M100 168C84 132 50 114 12 122c8 36 44 56 88 46z" fill="url(#la)"/>
+  <path d="M100 150c12-38 46-58 86-52-6 38-40 60-86 52z" fill="url(#lb)"/>
+  <path d="M100 112C88 80 58 62 22 68c6 34 38 52 78 44z" fill="url(#la)"/>
+  <path d="M100 98c10-34 40-52 76-48-4 34-36 54-76 48z" fill="url(#lb)"/>
+  <path d="M100 78C80 56 80 26 100 8c20 18 20 48 0 70z" fill="url(#la)"/>
+  <path d="M96 164c-22-20-48-32-76-38M104 146c22-20 46-34 74-44M96 108C76 90 54 78 30 72M104 94c18-18 40-32 64-40M100 72V18" fill="none" stroke="#2f7426" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="skin" cx="45%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#fbe0c8"/>
+      <stop offset=".6" stop-color="#f3c9a5"/>
+      <stop offset="1" stop-color="#dca27c"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="50%" cy="62%" r="55%">
+      <stop offset="0" stop-color="#6b4424"/>
+      <stop offset=".7" stop-color="#3b2314"/>
+      <stop offset="1" stop-color="#22130b"/>
+    </radialGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9dde3"/>
+      <stop offset=".45" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1ece8"/>
+    </linearGradient>
+    <clipPath id="eye"><path d="M37 109C44 91 72 87 83 111 74 124 48 126 37 109z"/></clipPath>
+  </defs>
+  <path d="M100 46c50-2 90 20 90 54s-38 54-90 52c-52 2-90-18-90-52s40-56 90-54z" fill="url(#skin)"/>
+  <!-- はなすじ -->
+  <path d="M92 96c-1 18-4 34-10 50M108 96c1 18 4 34 10 50" fill="none" stroke="#dca27c" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+  <path d="M100 92v48" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+  <!-- ひだりめ -->
+  <g>
+    <path d="M30 102C42 82 74 80 88 104c-8-10-40-14-58-2z" fill="#dca27c" opacity=".55"/>
+    <path d="M37 109C44 91 72 87 83 111 74 124 48 126 37 109z" fill="url(#white)"/>
+    <g clip-path="url(#eye)">
+      <circle cx="60" cy="107" r="14" fill="url(#iris)"/>
+      <circle cx="60" cy="107" r="6.200" fill="#150c07"/>
+      <path d="M32 106C44 90 74 88 86 108V84H32z" fill="#3a2418" opacity=".22"/>
+    </g>
+    <path d="M35 111C43 90 72 85 84 112" fill="none" stroke="#3a2418" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M37 105l-5-3M41 99l-4-5M47 94l-3-5.500" fill="none" stroke="#3a2418" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M42 115c10 10 28 10 39 0" fill="none" stroke="#c98566" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M28 76c14-11 38-13 58-3-18-4-38-2-55 8z" fill="#4a3324"/>
+  </g>
+  <!-- みぎめ（左右反転） -->
+  <g transform="translate(200 0) scale(-1 1)">
+    <path d="M30 102C42 82 74 80 88 104c-8-10-40-14-58-2z" fill="#dca27c" opacity=".55"/>
+    <path d="M37 109C44 91 72 87 83 111 74 124 48 126 37 109z" fill="url(#white)"/>
+    <g clip-path="url(#eye)">
+      <circle cx="60" cy="107" r="14" fill="url(#iris)"/>
+      <circle cx="60" cy="107" r="6.200" fill="#150c07"/>
+      <path d="M32 106C44 90 74 88 86 108V84H32z" fill="#3a2418" opacity=".22"/>
+    </g>
+    <path d="M35 111C43 90 72 85 84 112" fill="none" stroke="#3a2418" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M37 105l-5-3M41 99l-4-5M47 94l-3-5.500" fill="none" stroke="#3a2418" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M42 115c10 10 28 10 39 0" fill="none" stroke="#c98566" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M28 76c14-11 38-13 58-3-18-4-38-2-55 8z" fill="#4a3324"/>
+  </g>
+  <!-- ハイライト -->
+  <g fill="#fff">
+    <circle cx="55" cy="101" r="3.800"/><circle cx="135" cy="101" r="3.800"/>
+    <circle cx="65.500" cy="112" r="1.600" opacity=".6"/><circle cx="145.500" cy="112" r="1.600" opacity=".6"/>
+  </g>
+</svg>

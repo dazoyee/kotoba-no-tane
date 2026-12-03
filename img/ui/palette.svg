@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d09a"/>
+      <stop offset=".55" stop-color="#dfae6c"/>
+      <stop offset="1" stop-color="#bd8445"/>
+    </linearGradient>
+    <radialGradient id="r" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#ff7a68"/><stop offset="1" stop-color="#c9161c"/></radialGradient>
+    <radialGradient id="y" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#fff07a"/><stop offset="1" stop-color="#f0a90a"/></radialGradient>
+    <radialGradient id="g" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#8fe06a"/><stop offset="1" stop-color="#1f8a34"/></radialGradient>
+    <radialGradient id="b" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#6fb8ff"/><stop offset="1" stop-color="#1a55c4"/></radialGradient>
+    <radialGradient id="p" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#c58cf2"/><stop offset="1" stop-color="#6a2aa8"/></radialGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa0e0"/><stop offset="1" stop-color="#1c56a0"/></linearGradient>
+  </defs>
+  <path fill-rule="evenodd" d="M100 36c52 0 92 30 92 72 0 30-22 40-44 34-16-4-28 2-26 16 2 16-10 24-30 24-50 0-84-32-84-74s40-72 92-72zm44 66a15 12 0 1 0 0 24 15 12 0 1 0 0-24z" fill="#9c6a34" transform="translate(0 6)"/>
+  <path fill-rule="evenodd" d="M100 36c52 0 92 30 92 72 0 30-22 40-44 34-16-4-28 2-26 16 2 16-10 24-30 24-50 0-84-32-84-74s40-72 92-72zm44 66a15 12 0 1 0 0 24 15 12 0 1 0 0-24z" fill="url(#w)"/>
+  <path d="M30 96c6-28 34-46 70-48" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 104c-2-10 6-18 16-18s18 6 18 16-8 18-18 18-14-6-16-16z" fill="url(#r)"/>
+  <path d="M56 62c2-10 12-14 22-12s14 10 12 20-10 14-20 12-16-10-14-20z" fill="url(#y)"/>
+  <path d="M100 50c8-6 20-4 24 4s2 18-8 22-18 2-22-6-2-14 6-20z" fill="url(#g)"/>
+  <path d="M142 62c10-2 18 4 20 14s-4 18-14 20-18-4-20-14 4-18 14-20z" fill="url(#b)"/>
+  <path d="M46 132c4-8 14-12 22-8s12 12 8 20-12 12-22 8-12-12-8-20z" fill="url(#p)"/>
+  <g fill="#fff" opacity=".55"><ellipse cx="45" cy="96" rx="5" ry="3.5"/><ellipse cx="68" cy="60" rx="5" ry="3.5"/><ellipse cx="103" cy="58" rx="5" ry="3.5"/><ellipse cx="140" cy="72" rx="5" ry="3.5"/><ellipse cx="56" cy="136" rx="5" ry="3.5"/></g>
+  <path d="M104 100l72 72c4 4 4 8 2 10s-6 2-10-2l-72-72z" fill="url(#h)"/>
+  <path d="M96 108l8-8-6-12c-4-6-12-12-22-14 2 10 8 18 14 22z" fill="#5a3a22"/>
+  <path d="M94 100l10 10 6-6-10-10z" fill="#c9ced6"/>
+</svg>

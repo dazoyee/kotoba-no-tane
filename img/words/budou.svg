@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="grape" cx="34%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#b98be6"/>
+      <stop offset=".45" stop-color="#7a3fb2"/>
+      <stop offset="1" stop-color="#3e1b66"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ad15c"/>
+      <stop offset="1" stop-color="#3a7f2b"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a6a36"/>
+      <stop offset="1" stop-color="#5a3a1a"/>
+    </linearGradient>
+  </defs>
+  <path d="M110 40l12-26 18 10 18-14 8 20 24 2-10 18 8 18-26-2-14 12-14-16z" fill="url(#leaf)" stroke="url(#leaf)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M112 42l44-10M140 36l0-10M150 34l16-2M146 36l14 16" fill="none" stroke="#2f6d22" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M72 18c16-2 32-4 46-8l2 8c-14 4-30 6-46 8z" fill="url(#stem)"/>
+  <path d="M96 16l10-2c0 14 1 26 2 40h-10c-1-14-2-26-2-38z" fill="url(#stem)"/>
+  <g fill="url(#grape)">
+    <circle cx="66" cy="68" r="20"/><circle cx="138" cy="68" r="20"/><circle cx="102" cy="66" r="20"/>
+    <circle cx="46" cy="94" r="20"/><circle cx="156" cy="94" r="20"/><circle cx="84" cy="94" r="20"/><circle cx="120" cy="94" r="20"/>
+    <circle cx="64" cy="122" r="20"/><circle cx="138" cy="122" r="20"/><circle cx="102" cy="122" r="20"/>
+    <circle cx="82" cy="148" r="20"/><circle cx="120" cy="148" r="20"/>
+    <circle cx="101" cy="170" r="20"/>
+  </g>
+  <path d="M59 60h0M131 60h0M95 58h0M39 86h0M149 86h0M77 86h0M113 86h0M57 114h0M131 114h0M95 114h0M75 140h0M113 140h0M94 162h0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/>
+</svg>

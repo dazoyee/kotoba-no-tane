@@ -1,59 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <defs>
-    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d98a3d"/>
-      <stop offset=".55" stop-color="#e2a05a"/>
-      <stop offset="1" stop-color="#f6e3c4"/>
+    <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="0" y1="62" x2="0" y2="136">
+      <stop offset="0" stop-color="#d98636"/>
+      <stop offset=".65" stop-color="#e09a50"/>
+      <stop offset="1" stop-color="#efcb98"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b9712e"/>
-      <stop offset="1" stop-color="#d9b88c"/>
+      <stop offset="0" stop-color="#a9642a"/>
+      <stop offset="1" stop-color="#c9a074"/>
     </linearGradient>
-    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e09a52"/>
-      <stop offset=".6" stop-color="#f1d2a6"/>
-      <stop offset="1" stop-color="#fbf1df"/>
+    <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="178">
+      <stop offset="0" stop-color="#dc8f44"/>
+      <stop offset=".5" stop-color="#e3a35c"/>
+      <stop offset="1" stop-color="#f1d6ac"/>
     </linearGradient>
-    <radialGradient id="head" cx="45%" cy="35%" r="70%">
-      <stop offset="0" stop-color="#e8a55c"/>
-      <stop offset="1" stop-color="#c97b32"/>
+    <radialGradient id="head" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#eaa75e"/>
+      <stop offset="1" stop-color="#c5752c"/>
     </radialGradient>
-    <radialGradient id="cream" cx="50%" cy="40%" r="65%">
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset="1" stop-color="#f0dcbc"/>
-    </radialGradient>
+      <stop offset="1" stop-color="#ead2ac"/>
+    </linearGradient>
   </defs>
-  <!-- しっぽ -->
-  <path d="M150 98c18-4 26-22 16-34-9-11-26-6-26 6 0 8 8 11 13 7" fill="none" stroke="#d98a3d" stroke-width="15" stroke-linecap="round"/>
-  <path d="M152 92c12-4 17-16 11-24-5-7-15-5-16 2" fill="none" stroke="#f6e3c4" stroke-width="6" stroke-linecap="round"/>
-  <!-- むこうがわの あし -->
-  <path d="M88 122c1 18 0 36-1 52h13c0-16 2-34 5-52zM126 124c4 16 6 34 6 50h13c0-18-2-36-4-52z" fill="url(#far)"/>
-  <!-- からだ -->
-  <path d="M60 96c20-10 68-12 90-2 14 7 16 28 8 40-8 10-36 10-60 8-18-1-34-4-40-12-6-10-6-28 2-34z" fill="url(#coat)"/>
-  <!-- うしろあし -->
-  <path d="M134 108c16-4 28 8 26 26-1 9-6 16-6 26v14h-15v-12c0-8-4-12-8-18-7-11-6-32 3-36z" fill="url(#leg)"/>
-  <!-- まえあし -->
-  <path d="M62 116c-1 20 0 40 0 58h15c0-18 2-38 6-56z" fill="url(#leg)"/>
-  <!-- あしさき -->
-  <g fill="#fbf3e4"><ellipse cx="68" cy="174" rx="10" ry="5"/><ellipse cx="145" cy="174" rx="10" ry="5"/><ellipse cx="93" cy="174" rx="8" ry="4" opacity=".8"/><ellipse cx="138" cy="174" rx="6" ry="3.5" opacity="0"/></g>
-  <!-- むね -->
-  <path d="M56 96c-6 12-4 30 8 40 6-12 8-28 4-42z" fill="url(#cream)"/>
-  <!-- みみ -->
-  <path d="M38 52l4-30 22 22zM66 44l14-26 10 32z" fill="#c97b32"/>
-  <path d="M43 46l2-16 11 12zM72 42l8-15 5 19z" fill="#f2c9a6"/>
-  <!-- あたま -->
-  <path d="M30 70c0-20 16-32 34-32s32 12 32 32c0 12-4 22-12 28-8 7-32 7-40 0-8-6-14-16-14-28z" fill="url(#head)"/>
-  <!-- ほお・くちもと -->
-  <path d="M34 78c4 16 16 24 30 24s24-8 28-24c-8-4-14-2-20 4-4 4-12 4-16 0-6-6-14-8-22-4z" fill="url(#cream)"/>
-  <ellipse cx="62" cy="86" rx="15" ry="12" fill="#fffaf0"/>
-  <!-- め -->
-  <ellipse cx="47" cy="68" rx="4.6" ry="5" fill="#2a1a10"/>
-  <ellipse cx="77" cy="68" rx="4.6" ry="5" fill="#2a1a10"/>
-  <circle cx="45.600" cy="66.300" r="1.500" fill="#fff"/>
-  <circle cx="75.600" cy="66.300" r="1.500" fill="#fff"/>
-  <path d="M41 60c3-3 8-3 11-1M72 59c3-2 8-2 11 1" fill="none" stroke="#f6e3c4" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-  <!-- はな・くち -->
-  <path d="M55 80c0-4 14-4 14 0 0 4-4 7-7 7s-7-3-7-7z" fill="#22160f"/>
-  <ellipse cx="60" cy="80" rx="2.600" ry="1.300" fill="#fff" opacity=".5"/>
-  <path d="M62 87v5M62 92c-3 4-8 4-11 1M62 92c3 4 8 4 11 1" fill="none" stroke="#5a3a24" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M152 92c15-2 25-14 21-27-4-11-18-13-24-5-4 6-1 12 5 12" fill="none" stroke="#d98636" stroke-width="14" stroke-linecap="round"/>
+  <path d="M158 86c9-3 13-11 10-19-3-7-11-8-15-3" fill="none" stroke="#f6e3c4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M84 118l-2 56h13l5-56zM136 118c6 16 5 34 4 56h13c1-22 1-40-3-56z" fill="url(#far)"/>
+  <path d="M64 82c22-6 62-6 86 1 14 5 18 24 12 40-3 8-12 10-22 8-12-4-26-2-40 2-14 4-32 4-40-6-9-12-8-38 4-45z" fill="url(#coat)"/>
+  <path d="M132 100c14-8 30 2 30 20 0 10-6 16-8 24-1 6 1 14 2 22l1 8h-15l-1-10c-1-8-4-12-9-18-9-10-10-38 0-46z" fill="url(#leg)"/>
+  <path d="M64 112c0 22 1 42 0 62h15c0-20 2-40 6-60z" fill="url(#leg)"/>
+  <g fill="#f8ecd6"><ellipse cx="69" cy="175" rx="11" ry="5"/><ellipse cx="149" cy="175" rx="11" ry="5"/></g>
+  <g fill="#d2b086"><ellipse cx="86" cy="175" rx="8" ry="4"/></g>
+  <path d="M90 92c16-4 36-4 52 0M96 104c12-3 24-3 34 0" fill="none" stroke="#b9702c" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+  <path d="M42 64c-2 16 4 34 18 46l40-22c-7-10-10-24-7-40z" fill="url(#coat)"/>
+  <path d="M41 68c-2 18 6 38 20 52 7-13 6-32-2-50z" fill="url(#cream)"/>
+  <path d="M44 32l6-22 16 16z" fill="#a9642a"/>
+  <path d="M66 28l10-22 16 32z" fill="#c5752c"/>
+  <path d="M72 27l5-11 8 17z" fill="#f0c8a4"/>
+  <path d="M92 52c0-17-13-29-30-29-14 0-25 8-29 20L18 56c-5 4-3 11 3 12l15 5c7 8 19 11 31 8 15-4 25-14 25-29z" fill="url(#head)"/>
+  <path d="M17 58c7 2 16 1 23-4 6 9 17 14 28 10 4 7 1 14-4 16-11 3-22 0-28-7l-15-5c-5-1-7-6-4-10z" fill="url(#cream)"/>
+  <ellipse cx="52" cy="39" rx="4.500" ry="2.400" fill="#f6e3c4" opacity=".85"/>
+  <ellipse cx="52" cy="47" rx="4.200" ry="3.900" fill="#2a1a10"/>
+  <circle cx="50.600" cy="45.600" r="1.300" fill="#fff"/>
+  <ellipse cx="20" cy="58" rx="5" ry="4.200" fill="#22160f"/>
+  <ellipse cx="19" cy="56.300" rx="2" ry="1.100" fill="#fff" opacity=".5"/>
+  <path d="M22 67c7 2 14 2 20-1" fill="none" stroke="#6b4426" stroke-width="1.600" stroke-linecap="round"/>
 </svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1efe9"/>
+    </linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f1ec"/>
+      <stop offset="1" stop-color="#d3d0cb"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d0cdc9"/>
+      <stop offset="1" stop-color="#a9a6a6"/>
+    </linearGradient>
+    <radialGradient id="p" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ff5a4a"/>
+      <stop offset="1" stop-color="#c2161c"/>
+    </radialGradient>
+  </defs>
+  <path d="M100 20l72 40v82l-72 40-72-40V60z" fill="#bfbab5" stroke="#bfbab5" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M100 22l70 39-70 39-70-39z" fill="url(#t)" stroke="url(#t)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M30 67l66 37v76l-66-37z" fill="url(#l)" stroke="url(#l)" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M170 67l-66 37v76l66-37z" fill="url(#r)" stroke="url(#r)" stroke-width="16" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="61" rx="24" ry="13.5" fill="url(#p)"/>
+  <g transform="matrix(.66 .37 0 .76 30 67)" fill="#2b2a2e">
+    <circle cx="30" cy="28" r="14"/><circle cx="70" cy="72" r="14"/>
+  </g>
+  <g transform="matrix(.66 -.37 0 .76 104 104)" fill="#232226">
+    <circle cx="22" cy="20" r="13"/><circle cx="50" cy="50" r="13"/><circle cx="78" cy="80" r="13"/>
+  </g>
+</svg>
