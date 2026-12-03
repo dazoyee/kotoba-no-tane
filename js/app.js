@@ -1,6 +1,6 @@
 import { CATEGORIES, ALL_WORDS } from './words.js';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const STORE_KEY = 'kotoba-no-tane:v1';
 const ROUND = 5; // クイズ1回の もんだい数
 const HOLD_MS = 1200; // せってい を ひらく ながおし時間
@@ -24,6 +24,34 @@ const MOTION = {
   nature: 'float',
   colors: 'pulse',
 };
+
+// ことばごとの うごき（なかまの うごきより こちらを つかう）
+const WORD_MOTION = {
+  lion: 'ring', saru: 'swing', kuma: 'roll', panda: 'roll',
+  tori: 'fly', chou: 'fly', kaeru: 'bounce', hiyoko: 'hop', niwatori: 'hop', penguin: 'roll',
+  kame: 'crawl', tentou: 'crawl', katatsumuri: 'crawl', tako: 'swing',
+  tamago: 'roll', ice: 'pulse',
+  hikouki: 'fly', fune: 'rock',
+  me: 'blink', te: 'wave', ashi: 'hop', kuchi: 'munch', kao: 'roll',
+  kutsu: 'hop', boushi: 'float', tokei: 'ring', denwa: 'ring', kasa: 'spin', ball: 'bounce', fusen: 'float', ofuro: 'rock', hon: 'pulse',
+  ohisama: 'spin', tsuki: 'rock', hoshi: 'twinkle', kumo: 'swim', ame: 'rain', yukidaruma: 'hop', niji: 'pulse',
+  ohana: 'wave', ki: 'wave', happa: 'flutter', yama: 'pulse', umi: 'rock',
+};
+
+const motionOf = (cat, word) => WORD_MOTION[word.id] || MOTION[cat.id] || 'pulse';
+
+// ロゴ（はっぱが ゆれる）
+const LOGO = `<svg class="brand-logo" viewBox="0 0 512 512" width="44" height="44" aria-hidden="true">
+  <rect width="512" height="512" fill="#FFD97A"/>
+  <path d="M256 84c-106 0-186 66-186 154 0 52 28 96 72 124l-13 54c-2 10 8 17 16 12l66-39c14 2 29 4 45 4 106 0 186-67 186-155S362 84 256 84z" fill="#FFFDF6"/>
+  <g class="sprout">
+    <path d="M256 322V214" fill="none" stroke="#43A047" stroke-width="18" stroke-linecap="round"/>
+    <path class="leaf-l" d="M256 246c-44 2-82-28-88-76 48-4 86 28 88 76z" fill="#66BB6A"/>
+    <path class="leaf-r" d="M256 230c46 0 86-34 88-86-50 0-88 38-88 86z" fill="#8BCF7A"/>
+  </g>
+  <ellipse cx="256" cy="326" rx="50" ry="32" fill="#A47148"/>
+  <ellipse cx="240" cy="317" rx="14" ry="7" fill="#C08F62"/>
+</svg>`;
 
 const app = document.getElementById('app');
 const fx = document.getElementById('fx');
@@ -391,7 +419,7 @@ let current = {}; // いまの がめんの じょうたい
 function setView(name, html) {
   clearTimers();
   toastEl.classList.remove('show');
-  fx.textContent = '';
+  fx.querySelectorAll('.spark, .confetti').forEach((el) => el.remove());
   view = name;
   document.body.dataset.view = name;
   app.innerHTML = html;
@@ -406,7 +434,7 @@ function renderHome() {
     `
     <header class="bar">
       <div class="brand">
-        <img class="brand-logo" src="icons/icon.svg" alt="" width="44" height="44">
+        ${LOGO}
         <h1>ことばのたね</h1>
       </div>
       <div class="bar-right">
@@ -466,6 +494,17 @@ function renderCategory(catId) {
       </button>
     </footer>`
   );
+  peekLoop();
+}
+
+// ずかんの絵が ときどき ぴょこんと はねる
+function peekLoop() {
+  later(() => {
+    const pics = [...app.querySelectorAll('.word-grid .tile > .pic')];
+    if (!pics.length) return;
+    replayAnimation(pickOne(pics), 'peek');
+    peekLoop();
+  }, 1300 + Math.random() * 900);
 }
 
 /* ことばカード */
@@ -485,7 +524,7 @@ function renderCard(catId, index, direction = '') {
     </header>
     <main class="card-stage">
       <button class="big-card ${direction}" data-act="say" style="--bg:${cat.color}" aria-label="${word.kana}">
-        <span class="pic-wrap"><span class="pic-float m-${MOTION[cat.id] || 'pulse'}">${pic(word)}</span></span>
+        <span class="pic-wrap"><span class="pic-float m-${motionOf(cat, word)}">${pic(word)}</span></span>
         ${singWord('span', 'word', word.kana)}
         ${word.eg?.length ? `<span class="eg">${word.eg.map((e, k) => `<i style="--k:${k}">${e}</i>`).join('')}</span>` : ''}
         <span class="hint">${word.hint}</span>
@@ -550,8 +589,8 @@ function renderQuestion() {
       <div class="choices n${q.options.length}">
         ${q.options
           .map(
-            (word) => `
-          <button class="tile choice" data-act="pick" data-id="${word.id}" style="--bg:${bg}" aria-label="${word.kana}">
+            (word, n) => `
+          <button class="tile choice" data-act="pick" data-id="${word.id}" style="--bg:${bg};--i:${n}" aria-label="${word.kana}">
             ${pic(word)}
             <span class="name">${word.kana}</span>
           </button>`
@@ -862,6 +901,21 @@ app.addEventListener(
     if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     if (dx < 0) renderCard(current.cat.id, current.index + 1, 'from-right');
     else renderCard(current.cat.id, current.index - 1, 'from-left');
+  },
+  { passive: true }
+);
+
+// さわった ところに わっかが ひろがる
+document.addEventListener(
+  'pointerdown',
+  (event) => {
+    if (view === 'settings') return;
+    const ring = document.createElement('span');
+    ring.className = 'tap';
+    ring.style.left = `${event.clientX}px`;
+    ring.style.top = `${event.clientY}px`;
+    fx.appendChild(ring);
+    setTimeout(() => ring.remove(), 600);
   },
   { passive: true }
 );
