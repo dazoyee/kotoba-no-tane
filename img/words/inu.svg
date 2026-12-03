@@ -12,7 +12,7 @@
     <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="178">
       <stop offset="0" stop-color="#dc8f44"/>
       <stop offset=".5" stop-color="#e3a35c"/>
-      <stop offset="1" stop-color="#f1d6ac"/>
+      <stop offset="1" stop-color="#ebc892"/>
     </linearGradient>
     <radialGradient id="head" cx="45%" cy="30%" r="80%">
       <stop offset="0" stop-color="#eaa75e"/>

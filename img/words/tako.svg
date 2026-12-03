@@ -31,10 +31,10 @@
   <g fill="#ffb49c" opacity=".35"><circle cx="118" cy="40" r="4"/><circle cx="132" cy="60" r="3"/><circle cx="106" cy="58" r="2.600"/><circle cx="124" cy="78" r="3.400"/><circle cx="92" cy="80" r="2.600"/></g>
   <ellipse cx="74" cy="46" rx="20" ry="13" transform="rotate(-40 74 46)" fill="url(#shine)"/>
   <!-- め -->
-  <path d="M62 100c2-12 22-12 26 0-2 10-24 10-26 0zM112 100c2-12 22-12 26 0-2 10-24 10-26 0z" fill="#9a1a1c"/>
+  <path d="M62 102c0-15 26-15 26 0 0 12-26 12-26 0zM112 102c0-15 26-15 26 0 0 12-26 12-26 0z" fill="#9a1a1c"/>
   <ellipse cx="75" cy="102" rx="9.500" ry="7.500" fill="#f4dca4"/>
   <ellipse cx="125" cy="102" rx="9.500" ry="7.500" fill="#f4dca4"/>
-  <rect x="68.500" y="99.500" width="13" height="5.400" rx="2.700" fill="#1a0f0c"/>
-  <rect x="118.500" y="99.500" width="13" height="5.400" rx="2.700" fill="#1a0f0c"/>
-  <circle cx="71.500" cy="99" r="1.500" fill="#fff"/><circle cx="121.500" cy="99" r="1.500" fill="#fff"/>
+  <ellipse cx="75" cy="102.500" rx="5.600" ry="3.200" fill="#1a0f0c"/>
+  <ellipse cx="125" cy="102.500" rx="5.600" ry="3.200" fill="#1a0f0c"/>
+  <circle cx="72.500" cy="100.500" r="1.400" fill="#fff"/><circle cx="122.500" cy="100.500" r="1.400" fill="#fff"/>
 </svg>

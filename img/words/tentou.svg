@@ -14,19 +14,19 @@
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g transform="rotate(-24 100 106)">
+  <g transform="rotate(-24 100 106) translate(5 5.300) scale(.95)">
     <!-- あし・しょっかく -->
-    <g fill="none" stroke="#1c1814" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M58 76L40 62l-6-12M42 110l-18 2-8 9M50 146l-14 14-1 11M142 76l18-14 6-12M158 110l18 2 8 9M150 146l14 14 1 11"/>
+    <g fill="none" stroke="#1c1814" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M58 76L42 63l-5-10M42 110l-17 2-7 8M50 146l-13 13-1 9M142 76l16-13 5-10M158 110l17 2 7 8M150 146l13 13 1 9"/>
       <path d="M92 30c-5-8-11-12-19-13M108 30c5-8 11-12 19-13" stroke-width="2.600"/>
     </g>
     <!-- あたま -->
     <ellipse cx="100" cy="35" rx="17" ry="11" fill="url(#blk)"/>
     <circle cx="89" cy="32" r="3.200" fill="#f4f0e6"/><circle cx="111" cy="32" r="3.200" fill="#f4f0e6"/>
     <!-- むね -->
-    <path d="M58 68c2-20 18-33 42-33s40 13 42 33c-13-6-27-8-42-8s-29 2-42 8z" fill="url(#blk)"/>
-    <ellipse cx="70" cy="52" rx="8" ry="5.500" transform="rotate(-35 70 52)" fill="#f4f0e6"/>
-    <ellipse cx="130" cy="52" rx="8" ry="5.500" transform="rotate(35 130 52)" fill="#f4f0e6"/>
+    <path d="M61 70c2-22 16-35 39-35s37 13 39 35c-12-6-25-9-39-9s-27 3-39 9z" fill="url(#blk)"/>
+    <ellipse cx="76" cy="52" rx="7" ry="4.500" transform="rotate(-35 76 52)" fill="#f4f0e6"/>
+    <ellipse cx="124" cy="52" rx="7" ry="4.500" transform="rotate(35 124 52)" fill="#f4f0e6"/>
     <!-- はね -->
     <path d="M100 52c37 0 65 27 65 64 0 38-28 66-65 66s-65-28-65-66c0-37 28-64 65-64z" fill="url(#red)"/>
     <path d="M100 54v127" fill="none" stroke="#5e0a0c" stroke-width="2.200"/>

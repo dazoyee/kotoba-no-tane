@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="120" y2="130">
+      <stop offset="0" stop-color="#c98848"/>
+      <stop offset=".5" stop-color="#a9642e"/>
+      <stop offset="1" stop-color="#7c441f"/>
+    </linearGradient>
+    <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="182">
+      <stop offset="0" stop-color="#a05c2a"/>
+      <stop offset=".45" stop-color="#8a4c22"/>
+      <stop offset=".8" stop-color="#3a2416"/>
+    </linearGradient>
+    <linearGradient id="far" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="182">
+      <stop offset="0" stop-color="#6e3c1c"/>
+      <stop offset=".7" stop-color="#2e1c12"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a3020"/>
+      <stop offset="1" stop-color="#1e120c"/>
+    </linearGradient>
+  </defs>
+  <path d="M160 80c15 4 23 22 21 44-1 12-4 24-10 32-2-14-4-26-8-36-4-12-7-26-3-40z" fill="url(#hair)"/>
+  <path d="M92 110v70h10l2-70zM130 110c4 12 6 26 4 36l2 34h10l-2-34 2-36z" fill="url(#far)"/>
+  <path d="M91 180h12v6H91zM135 180h12v6h-12z" fill="#1a120e"/>
+  <path d="M70 78c20-8 60-8 84-2 12 4 16 18 12 32-4 10-14 12-26 10-14-4-32-2-46 2-12 2-22-2-26-10-4-10-4-26 2-32z" fill="url(#coat)"/>
+  <path d="M74 102c-2 16-2 32 0 42l-1 36h11l1-36c2-10 6-26 8-40z" fill="url(#leg)"/>
+  <path d="M140 94c14-4 27 6 27 20 0 10-8 18-10 30l4 36h-11l-5-36c-8-10-12-30-5-50z" fill="url(#leg)"/>
+  <path d="M72 180h13v6H72zM149 180h13v6h-13z" fill="#1a120e"/>
+  <path d="M94 82c-10-14-22-32-28-50l-20 8c2 22 8 46 20 68 10 2 22-10 28-26z" fill="url(#coat)"/>
+  <path d="M98 84c18-4 36-4 50 0" fill="none" stroke="#e0a468" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/>
+  <path d="M48 30v-14l9 11z" fill="#6e3c1c"/>
+  <path d="M57 28l2-17 10 15z" fill="#a9642e"/>
+  <path d="M66 30c-6-8-18-10-26-4-4 4-6 10-8 16L20 64c-3 6-1 12 5 13 6 1 11-1 14-6l8-14c8-2 16-6 20-12 3-5 2-10-1-15z" fill="url(#coat)"/>
+  <path d="M20 64c-3 6-1 12 5 13 5 1 9-1 12-4-4-6-10-9-17-9z" fill="#5a3018" opacity=".7"/>
+  <ellipse cx="24" cy="70" rx="1.800" ry="2.400" fill="#1a0e08"/>
+  <path d="M26 77c4 0 8-2 10-5" fill="none" stroke="#3a2010" stroke-width="1.200" stroke-linecap="round"/>
+  <path d="M62 24c14 12 26 34 34 58-8 3-15-1-19-8-4-14-11-28-21-40z" fill="url(#hair)"/>
+  <path d="M58 26c-6 2-10 8-10 15 5-2 9-6 12-11z" fill="url(#hair)"/>
+  <ellipse cx="44" cy="43" rx="3.200" ry="3.500" fill="#160e0a"/>
+  <circle cx="43" cy="41.800" r="1.100" fill="#fff"/>
+</svg>

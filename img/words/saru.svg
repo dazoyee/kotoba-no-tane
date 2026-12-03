@@ -18,15 +18,16 @@
       <stop offset="1" stop-color="#b79a70"/>
     </linearGradient>
   </defs>
-  <path d="M148 162c9-3 15 2 15 9" fill="none" stroke="#7a5a38" stroke-width="9" stroke-linecap="round"/>
+  <path d="M148 156c6 0 10 2 12 6" fill="none" stroke="#7a5a38" stroke-width="9" stroke-linecap="round"/>
   <path d="M56 84c-12 14-18 40-14 62 2 14 8 24 16 30h80c12-12 16-36 8-58-8-20-26-34-48-36z" fill="url(#fur)"/>
   <path d="M54 96c-8 16-10 38-4 56 4 10 10 16 20 18 6-22 2-52-6-72z" fill="url(#belly)"/>
-  <ellipse cx="52" cy="177" rx="12" ry="5" fill="#9a5c4e"/>
-  <path d="M82 122c12-8 34-6 48 6 12 10 14 30 4 40-8 8-24 8-36 2-4 2-6 4-8 6H70c0-22 2-44 12-54z" fill="url(#head)"/>
-  <path d="M96 150c8 8 20 12 32 10" fill="none" stroke="#5e4428" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-  <ellipse cx="73" cy="177" rx="17" ry="6" fill="#bd7462"/>
-  <path d="M98 84c13 3 21 14 19 28-2 12-12 22-25 24-7 1-11-3-9-9 3-7 5-13 3-21-2-10 2-22 12-22z" fill="url(#fur)"/>
-  <ellipse cx="88" cy="133" rx="10" ry="6.500" transform="rotate(-20 88 133)" fill="#bd7462"/>
+  <ellipse cx="54" cy="177" rx="12" ry="5" fill="#9a5c4e"/>
+  <path d="M140 150c2-14-10-24-26-28-14-4-30-6-36 2-6 8-10 28-10 50h16c0-10 2-20 6-26 10 10 26 18 40 14 6-2 10-6 10-12z" fill="url(#head)"/>
+  <path d="M90 148c10 10 26 18 40 14" fill="none" stroke="#5e4428" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="74" cy="177" rx="17" ry="6" fill="#bd7462"/>
+  <path d="M96 84c14 0 24 12 23 26-1 10-9 17-19 17-8 0-14-3-22-3-6 0-8-8-2-10 6-2 11-3 12-9 1-8-2-21 8-21z" fill="url(#fur)"/>
+  <path d="M118 106c0 12-8 20-19 21" fill="none" stroke="#5e4428" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="76" cy="120" rx="9" ry="6" transform="rotate(-10 76 120)" fill="#bd7462"/>
   <ellipse cx="108" cy="58" rx="7" ry="9" fill="#d98572"/>
   <ellipse cx="108.500" cy="58" rx="3.500" ry="5.500" fill="#b85c4e"/>
   <path d="M74 22c20 0 34 14 34 34 0 20-14 34-36 34-20 0-32-14-32-34 0-20 14-34 34-34z" fill="url(#head)"/>

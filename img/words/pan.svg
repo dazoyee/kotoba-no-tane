@@ -15,6 +15,7 @@
       <stop offset="1" stop-color="#eed9a6"/>
     </linearGradient>
   </defs>
+  <g transform="translate(-5.9 -7) scale(1.07)">
   <g fill="url(#side)">
     <path transform="translate(18 -8)" d="M28 82C14 66 20 42 44 38 52 24 78 22 90 36 102 22 128 24 136 38c24 4 30 28 16 44v92q0 8-8 8H36q-8 0-8-8z"/>
     <path d="M148 80l22-8v95l-24 15z"/>
@@ -30,4 +31,5 @@
   </g>
   <path d="M36 74c-6-12-2-24 12-27 8-12 26-14 38-4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
   <path d="M62 30c8-5 18-4 25 1M108 30c8-5 18-4 25 2" fill="none" stroke="#f6cf92" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
 </svg>

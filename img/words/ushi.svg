@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="120" y2="185">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f1ece5"/>
+      <stop offset="1" stop-color="#c2b8ac"/>
+    </linearGradient>
+    <linearGradient id="black" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="130" y2="150">
+      <stop offset="0" stop-color="#4a4644"/>
+      <stop offset="1" stop-color="#1a1817"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8c4bd"/>
+      <stop offset="1" stop-color="#e09a96"/>
+    </linearGradient>
+    <clipPath id="b">
+      <path d="M60 64c34-4 80-4 110 2 8 2 12 12 12 28 0 18-4 30-12 36-24 8-74 8-98 0-10-6-14-20-14-36 0-12 0-22 2-30zM62 60c-8-6-18-6-24 0L20 82c-6 6-8 14-6 20 2 6 8 8 14 8 8 0 14-4 18-10l18-18c6-8 4-16-2-22zM68 122l2 34h13l5-34zM150 118c10-2 20 4 20 16l-4 18h-13c-6-8-8-22-3-34z"/>
+    </clipPath>
+  </defs>
+  <path d="M180 72c7 12 7 34 3 52" fill="none" stroke="#c4b9ab" stroke-width="4" stroke-linecap="round"/>
+  <path d="M183 121c4 5 4 13 0 20-5-6-5-14 0-20z" fill="#24211f"/>
+  <path d="M90 128l1 49h11l3-49zM134 128l4 24-1 25h11l2-25v-24z" fill="#cfc6ba"/>
+  <path d="M91 176h11v7H91zM137 176h11v7h-11z" fill="#3a3230"/>
+  <path d="M120 130c2 12 10 18 20 16 8-2 12-8 12-16z" fill="url(#pink)"/>
+  <path d="M126 143v6M136 145v6" fill="none" stroke="#e09a96" stroke-width="3.500" stroke-linecap="round"/>
+  <path d="M60 64c34-4 80-4 110 2 8 2 12 12 12 28 0 18-4 30-12 36-24 8-74 8-98 0-10-6-14-20-14-36 0-12 0-22 2-30z" fill="url(#white)"/>
+  <path d="M68 122l2 30-1 25h13l1-25 5-30zM150 118c10-2 20 4 20 16l-4 18 2 25h-13l-2-23c-6-8-8-22-3-34z" fill="url(#white)"/>
+  <path d="M69 176h13v7H69zM155 176h13v7h-13z" fill="#3a3230"/>
+  <path d="M62 60c-8-6-18-6-24 0L20 82c-6 6-8 14-6 20 2 6 8 8 14 8 8 0 14-4 18-10l18-18c6-8 4-16-2-22z" fill="url(#white)"/>
+  <g clip-path="url(#b)" fill="url(#black)">
+    <path d="M78 58c16-2 32 2 36 14 4 14-8 26-22 24-12-2-20-12-20-24 0-6 2-10 6-14zM124 80c12-8 30-6 38 4 8 12 2 30-12 34-14 4-28-4-30-18-1-8 0-14 4-20zM166 58c12 2 20 14 18 28-10-2-16-12-18-28zM52 54c10-2 18 2 20 10 0 10-6 18-14 24-4-4-6-8-6-14-2-8-2-14 0-20z"/>
+  </g>
+  <path d="M96 132c14 3 30 3 44 0" fill="none" stroke="#a89c8e" stroke-opacity=".5" stroke-width="1.600" stroke-linecap="round"/>
+  <path d="M16 92c-4 6-4 14 2 17 6 3 14 1 18-4-4-8-12-13-20-13z" fill="url(#pink)"/>
+  <ellipse cx="19" cy="101" rx="1.800" ry="2.600" fill="#9a5a5a"/>
+  <path d="M20 109c5 1 10 0 14-3" fill="none" stroke="#b87a76" stroke-width="1.300" stroke-linecap="round"/>
+  <path d="M49 59c-4-7-3-16 3-21 1 8 4 14 9 18z" fill="#cdbb92"/>
+  <path d="M62 62c8-7 18-8 26-4-6 7-16 10-26 8z" fill="#2b2826"/>
+  <path d="M66 62c6-3 12-4 17-3-4 3-10 5-17 5z" fill="#e09a96"/>
+  <ellipse cx="42" cy="75" rx="3.300" ry="3.600" fill="#0e0c0b"/>
+  <circle cx="41" cy="73.800" r="1.100" fill="#fff"/>
+</svg>

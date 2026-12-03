@@ -17,6 +17,7 @@
       <stop offset="1" stop-color="#e6ebf1"/>
     </radialGradient>
   </defs>
+  <g transform="translate(-7 -7) scale(1.07)">
   <path d="M42 34l12 136a46 12 0 0 0 92 0l12-136a58 14 0 0 1-116 0z" fill="url(#glass)" opacity=".8"/>
   <ellipse cx="100" cy="34" rx="58" ry="14" fill="#dceef6" opacity=".6"/>
   <path d="M49.6 64l8.7 102a41.7 10.5 0 0 0 83.4 0l8.7-102z" fill="url(#milk)"/>
@@ -26,4 +27,5 @@
   <path d="M57 74l7 82" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="5" stroke-linecap="round"/>
   <path d="M50 40l1.5 16" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3.5" stroke-linecap="round"/>
   <path d="M143 58l-7 100" fill="none" stroke="#8fa9bf" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+  </g>
 </svg>

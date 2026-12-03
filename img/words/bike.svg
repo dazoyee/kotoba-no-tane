@@ -19,23 +19,20 @@
     <g transform="translate(154 132)">
       <circle r="25" stroke="url(#tire)" stroke-width="10"/>
       <circle r="18.5" stroke="#c3c9d0" stroke-width="3"/>
-      <path d="M0-17v34M-16.2-5.3l32.4 10.6M-10 13.8l20-27.6M10 13.8l-20-27.6M16.2-5.3l-32.4 10.6" stroke="#8d95a1" stroke-width="2.6"/>
-      <circle r="9" stroke="#aab1bb" stroke-width="2"/>
+      <path d="M0-17v34M-16.2-5.3l32.4 10.6M-10 13.8l20-27.6M10 13.8l-20-27.6M16.2-5.3l-32.4 10.6" stroke="#9aa2ad" stroke-width="3.2" stroke-linecap="round"/>
     </g>
     <g transform="translate(46 132)">
       <circle r="25" stroke="url(#tire)" stroke-width="10"/>
       <circle r="18.5" stroke="#c3c9d0" stroke-width="3"/>
-      <path d="M0-17v34M-16.2-5.3l32.4 10.6M-10 13.8l20-27.6M10 13.8l-20-27.6M16.2-5.3l-32.4 10.6" stroke="#8d95a1" stroke-width="2.6"/>
-      <circle r="11" stroke="#aab1bb" stroke-width="2.4"/>
+      <path d="M0-17v34M-16.2-5.3l32.4 10.6M-10 13.8l20-27.6M10 13.8l-20-27.6M16.2-5.3l-32.4 10.6" stroke="#9aa2ad" stroke-width="3.2" stroke-linecap="round"/>
     </g>
     <path d="M128 112A33 33 0 0 1 177 108" stroke="#26282c" stroke-width="3.6" stroke-linecap="round"/>
     <path d="M124 124l30 8" stroke="#555a62" stroke-width="5.5" stroke-linecap="round"/>
     <path d="M143 92l7 32" stroke="#c9ced5" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M142 99l6-1.3M143.3 105l6-1.3M144.6 111l6-1.3M145.9 117l6-1.3" stroke="#e23b30" stroke-width="2"/>
     <path d="M77 78l14 44M124 88l2 38M92 122h34" stroke="#2b2d31" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <circle cx="154" cy="132" r="4.5" fill="#6d747e"/>
-  <circle cx="46" cy="132" r="4.5" fill="#6d747e"/>
+  <circle cx="154" cy="132" r="5.5" fill="#6d747e"/>
+  <circle cx="46" cy="132" r="5.5" fill="#6d747e"/>
   <path d="M90 95l27-3 4 20-25 3z" fill="url(#metal)"/>
   <path d="M91.5 100l27-3M93 105l27-3M94 110l27-3" stroke="#6d747e" stroke-width="1.3"/>
   <path d="M94 112h32c5 0 7 4 7 9s-4 11-12 11H98c-6 0-10-5-10-10s2-10 6-10z" fill="url(#metal)"/>

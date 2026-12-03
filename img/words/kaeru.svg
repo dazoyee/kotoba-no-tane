@@ -33,11 +33,11 @@
   <circle cx="62.500" cy="71.500" r="2.400" fill="#fff"/>
   <path d="M60 60c10-4 22 0 26 10" fill="none" stroke="#d6f08a" stroke-opacity=".7" stroke-width="2.600" stroke-linecap="round"/>
   <!-- うしろあし -->
-  <path d="M170 158c-18 8-42 10-64 10-7 0-9 9-2 10 26 2 52-1 70-10z" fill="#3d9128"/>
-  <g fill="none" stroke="#3d9128" stroke-width="5" stroke-linecap="round"><path d="M108 172l-12-4M108 173l-13 5M108 174l-6 10"/></g>
+  <path d="M172 158c-16 8-34 10-50 10-7 0-9 9-2 10 20 2 40-1 56-10z" fill="#3d9128"/>
+  <g fill="none" stroke="#3d9128" stroke-width="5" stroke-linecap="round"><path d="M122 172l-12-5M122 173l-14 4M122 174l-8 9"/></g>
   <path d="M112 116c22-13 52-4 62 20 6 15 0 30-16 32-24 3-50-2-60-18-7-11 0-25 14-34z" fill="url(#leg)"/>
   <path d="M118 124c16-8 36-3 46 12" fill="none" stroke="#c9ee7c" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-  <g fill="#a6dc48"><circle cx="95" cy="167.500" r="3.800"/><circle cx="94" cy="178.500" r="3.800"/><circle cx="101.500" cy="185" r="3.800"/></g>
+  <g fill="#a6dc48"><circle cx="109" cy="166.500" r="3.800"/><circle cx="107" cy="177.500" r="3.800"/><circle cx="113.500" cy="184" r="3.800"/></g>
   <!-- まえあし -->
   <path d="M62 118c11-4 22 1 24 12 2 13-5 24-9 38l-13-2c2-13 0-24-5-33-3-7-2-12 3-15z" fill="url(#leg)"/>
   <g fill="none" stroke="#4f9c28" stroke-width="5.500" stroke-linecap="round">
