@@ -1,0 +1,712 @@
+import { CATEGORIES, ALL_WORDS } from './words.js';
+
+const VERSION = '1.0.0';
+const STORE_KEY = 'kotoba-no-tane:v1';
+const ROUND = 5; // クイズ1回の もんだい数
+const HOLD_MS = 1200; // せってい を ひらく ながおし時間
+
+const CAT_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+const WORD_BY_ID = Object.fromEntries(ALL_WORDS.map((w) => [w.id, w]));
+
+const RATES = { slow: 0.7, normal: 0.85, fast: 1.0 };
+const PRAISES = ['せいかい！', 'すごい！', 'やったね！', 'じょうず！', 'ぴんぽーん！'];
+const FLOWERS = ['🌷', '🌸', '🌻', '🌼', '🌺'];
+
+const app = document.getElementById('app');
+const fx = document.getElementById('fx');
+const toastEl = document.getElementById('toast');
+
+/* ---------- ほぞん（localStorage） ---------- */
+
+const DEFAULTS = {
+  settings: { voiceURI: '', rate: 'normal', choices: 2, hint: true, sfx: true },
+  flowers: 0,
+};
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    return {
+      settings: { ...DEFAULTS.settings, ...(raw.settings || {}) },
+      flowers: Number.isFinite(raw.flowers) ? raw.flowers : 0,
+    };
+  } catch {
+    return structuredClone(DEFAULTS);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  } catch {
+    /* プライベートブラウズなどで保存できなくても動作は続ける */
+  }
+}
+
+const state = loadState();
+const settings = state.settings;
+
+/* ---------- おんせい（Web Speech API） ---------- */
+
+const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+let jaVoices = [];
+let speakToken = 0;
+let liveUtterances = []; // iOS で GC されて onend が来なくなるのを防ぐ
+
+function voiceScore(v) {
+  const n = v.name || '';
+  let s = 0;
+  if (/premium|プレミアム/i.test(n)) s += 30;
+  if (/enhanced|拡張/i.test(n)) s += 20;
+  if (/kyoko|o-?ren/i.test(n)) s += 10;
+  if (/google|nanami/i.test(n)) s += 8;
+  if (/hattori|otoya/i.test(n)) s += 6;
+  if (v.localService) s += 2;
+  return s;
+}
+
+function refreshVoices() {
+  if (!synth) return;
+  const all = synth.getVoices() || [];
+  jaVoices = all
+    .filter((v) => /^ja\b/i.test((v.lang || '').replace('_', '-')))
+    .sort((a, b) => voiceScore(b) - voiceScore(a));
+}
+
+function pickVoice() {
+  if (!jaVoices.length) refreshVoices();
+  return jaVoices.find((v) => v.voiceURI === settings.voiceURI) || jaVoices[0] || null;
+}
+
+if (synth) {
+  refreshVoices();
+  if (typeof synth.addEventListener === 'function') {
+    synth.addEventListener('voiceschanged', () => {
+      refreshVoices();
+      if (view === 'settings') renderSettings();
+    });
+  }
+}
+
+/**
+ * テキスト（または配列）を じゅんばんに よみあげる。
+ * onDone は よみおわり（またはタイムアウト）で 1回だけ よばれる。
+ */
+function speak(parts, onDone) {
+  const token = ++speakToken;
+  const texts = (Array.isArray(parts) ? parts : [parts]).filter(Boolean);
+  const rate = RATES[settings.rate] || RATES.normal;
+
+  let finished = false;
+  let fallback = 0;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(fallback);
+    if (token === speakToken && onDone) onDone();
+  };
+
+  // onend が来ない端末のための保険
+  const estimate = texts.reduce((ms, t) => ms + 700 + t.length * 230, 0) / rate;
+  fallback = setTimeout(done, synth && texts.length ? estimate + 1500 : 500);
+
+  if (!synth || !texts.length) return;
+
+  const run = () => {
+    if (token !== speakToken) return;
+    const voice = pickVoice();
+    liveUtterances = texts.map((text, i) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      if (voice) u.voice = voice;
+      u.rate = rate;
+      u.pitch = 1.05;
+      if (i === texts.length - 1) {
+        u.onend = done;
+        u.onerror = done;
+      }
+      return u;
+    });
+    try {
+      synth.resume();
+      liveUtterances.forEach((u) => synth.speak(u));
+    } catch {
+      done();
+    }
+  };
+
+  if (synth.speaking || synth.pending) {
+    // 直前の読み上げを止めてすぐ speak すると無視される端末があるので少し待つ
+    synth.cancel();
+    setTimeout(run, 80);
+  } else {
+    run();
+  }
+}
+
+function stopSpeech() {
+  speakToken++;
+  if (synth) synth.cancel();
+}
+
+function wordParts(word) {
+  return settings.hint ? [word.say, word.hint] : [word.say];
+}
+
+/* ---------- こうかおん（Web Audio） ---------- */
+
+let audioCtx = null;
+
+function chime(kind) {
+  if (!settings.sfx) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    audioCtx = audioCtx || new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const notes =
+      kind === 'fanfare'
+        ? [[523.25, 0], [659.25, 0.13], [783.99, 0.26], [1046.5, 0.39]]
+        : [[880, 0], [1318.5, 0.13]];
+    const now = audioCtx.currentTime;
+    for (const [freq, at] of notes) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, now + at);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + at + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + at + 0.5);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now + at);
+      osc.stop(now + at + 0.55);
+    }
+  } catch {
+    /* 効果音は鳴らなくてもよい */
+  }
+}
+
+/* ---------- こまかい どうぐ ---------- */
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+
+let timers = [];
+function later(fn, ms) {
+  const id = setTimeout(fn, ms);
+  timers.push(id);
+  return id;
+}
+function clearTimers() {
+  timers.forEach(clearTimeout);
+  timers = [];
+}
+
+let toastTimer = 0;
+function toast(message) {
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+function replayAnimation(el, cls) {
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth; // アニメーションを最初からやり直す
+  el.classList.add(cls);
+}
+
+function burst(fromEl, symbols = ['⭐', '✨', '🌟']) {
+  const rect = fromEl.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = symbols[i % symbols.length];
+    const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+    const dist = 90 + Math.random() * 90;
+    s.style.left = `${cx}px`;
+    s.style.top = `${cy}px`;
+    s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+    s.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+    fx.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  speaker:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="6.2" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" stroke-width="2"/><path stroke-width="3.2" d="M12 2.6v2.2M12 19.200v2.200M2.600 12h2.200M19.200 12h2.200M5.350 5.350l1.560 1.560M17.090 17.090l1.560 1.560M5.350 18.650l1.560-1.560M17.090 6.910l1.560-1.560"/></g></svg>',
+};
+
+function pic(item) {
+  return item.color
+    ? `<span class="pic pic-color" style="--c:${item.color}"></span>`
+    : `<span class="pic">${item.emoji}</span>`;
+}
+
+function label(text) {
+  return `<span class="label" style="--n:${Math.max(text.length, 4)}">${text}</span>`;
+}
+
+/* ---------- がめん ---------- */
+
+let view = '';
+let current = {}; // いまの がめんの じょうたい
+
+function setView(name, html) {
+  clearTimers();
+  toastEl.classList.remove('show');
+  view = name;
+  document.body.dataset.view = name;
+  app.innerHTML = html;
+  const scroller = app.querySelector('.scroll');
+  if (scroller) scroller.scrollTop = 0;
+}
+
+/* ホーム */
+function renderHome() {
+  setView(
+    'home',
+    `
+    <header class="bar">
+      <div class="brand">
+        <img class="brand-logo" src="icons/icon.svg" alt="" width="44" height="44">
+        <h1>ことばのたね</h1>
+      </div>
+      <div class="bar-right">
+        <span class="flower-count" aria-label="あつめた おはな ${state.flowers}こ">🌸<b>${state.flowers}</b></span>
+        <button class="round-btn hold" data-hold="settings" aria-label="せってい（おとなのひとが ながおし）">${ICON.gear}</button>
+      </div>
+    </header>
+    <main class="scroll">
+      <div class="grid cat-grid">
+        ${CATEGORIES.map(
+          (cat) => `
+          <button class="tile" data-act="cat" data-id="${cat.id}" style="--bg:${cat.color}">
+            <span class="pic">${cat.emoji}</span>
+            ${label(cat.name)}
+          </button>`
+        ).join('')}
+      </div>
+      <button class="wide-btn" data-act="quiz" data-id="all">
+        <span class="wide-emoji">🎲</span><span>ぜんぶ まぜて クイズ</span>
+      </button>
+    </main>`
+  );
+}
+
+/* カテゴリ（ずかん） */
+function renderCategory(catId) {
+  const cat = CAT_BY_ID[catId];
+  current = { cat };
+  setView(
+    'category',
+    `
+    <header class="bar">
+      <button class="round-btn" data-act="home" aria-label="もどる">${ICON.back}</button>
+      <h1><span class="bar-emoji">${cat.emoji}</span>${cat.name}</h1>
+      <span class="bar-spacer"></span>
+    </header>
+    <main class="scroll">
+      <div class="grid word-grid">
+        ${cat.words
+          .map(
+            (word, i) => `
+          <button class="tile" data-act="card" data-index="${i}" style="--bg:${cat.color}">
+            ${pic(word)}
+            ${label(word.kana)}
+          </button>`
+          )
+          .join('')}
+      </div>
+    </main>
+    <footer class="foot">
+      <button class="wide-btn" data-act="quiz" data-id="${cat.id}">
+        <span class="wide-emoji">🎯</span><span>どれかな？ クイズ</span>
+      </button>
+    </footer>`
+  );
+}
+
+/* ことばカード */
+function renderCard(catId, index, direction = '') {
+  const cat = CAT_BY_ID[catId];
+  const total = cat.words.length;
+  const i = (index + total) % total;
+  const word = cat.words[i];
+  current = { cat, index: i, word };
+  setView(
+    'card',
+    `
+    <header class="bar">
+      <button class="round-btn" data-act="cat" data-id="${cat.id}" data-quiet="1" aria-label="もどる">${ICON.back}</button>
+      <h1><span class="bar-emoji">${cat.emoji}</span>${cat.name}</h1>
+      <span class="counter">${i + 1}<small> / ${total}</small></span>
+    </header>
+    <main class="card-stage">
+      <button class="big-card ${direction}" data-act="say" style="--bg:${cat.color}" aria-label="${word.kana}">
+        ${pic(word)}
+        <span class="word" style="--n:${Math.max(word.kana.length, 4)}">${word.kana}</span>
+        <span class="hint">${word.hint}</span>
+      </button>
+    </main>
+    <footer class="foot card-nav">
+      <button class="round-btn big" data-act="prev" aria-label="まえ">${ICON.back}</button>
+      <button class="round-btn big primary" data-act="say" aria-label="もういちど きく">${ICON.speaker}</button>
+      <button class="round-btn big" data-act="next" aria-label="つぎ">${ICON.next}</button>
+    </footer>`
+  );
+  speak(wordParts(word));
+}
+
+/* クイズ */
+let recentTargets = [];
+
+function startQuiz(catId) {
+  const cat = catId === 'all' ? null : CAT_BY_ID[catId];
+  const pool = cat ? cat.words : ALL_WORDS;
+  // さいきん でた ことばは あとまわしに する
+  const fresh = shuffle(pool.filter((w) => !recentTargets.includes(w.id)));
+  const stale = shuffle(pool.filter((w) => recentTargets.includes(w.id)));
+  const targets = [...fresh, ...stale].slice(0, ROUND);
+  recentTargets = [...targets.map((w) => w.id), ...recentTargets].slice(0, 30);
+  current = { catId, cat, pool, targets, i: 0, locked: false };
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = current;
+  const target = q.targets[q.i];
+  const others = shuffle(q.pool.filter((w) => w.id !== target.id)).slice(0, settings.choices - 1);
+  q.options = shuffle([target, ...others]);
+  q.locked = false;
+  const bg = q.cat ? q.cat.color : '#F1ECE2';
+  setView(
+    'quiz',
+    `
+    <header class="bar">
+      <button class="round-btn" data-act="${q.cat ? 'cat' : 'home'}" data-id="${q.cat ? q.cat.id : ''}" data-quiet="1" aria-label="やめる">${ICON.back}</button>
+      <div class="dots" aria-label="${q.targets.length}もん中 ${q.i + 1}もんめ">
+        ${q.targets.map((_, n) => `<i class="${n < q.i ? 'done' : n === q.i ? 'now' : ''}"></i>`).join('')}
+      </div>
+      <span class="bar-spacer"></span>
+    </header>
+    <main class="quiz-stage">
+      <button class="question" data-act="ask" aria-label="もんだいを もういちど きく">
+        <span class="q-speaker">${ICON.speaker}</span>
+        <span class="q-text"><b style="--n:${Math.max(target.kana.length, 4)}">${target.kana}</b><span>は どれかな？</span></span>
+      </button>
+      <div class="choices n${q.options.length}">
+        ${q.options
+          .map(
+            (word) => `
+          <button class="tile choice" data-act="pick" data-id="${word.id}" style="--bg:${bg}" aria-label="${word.kana}">
+            ${pic(word)}
+          </button>`
+          )
+          .join('')}
+      </div>
+    </main>`
+  );
+  askQuestion();
+}
+
+function askQuestion() {
+  const target = current.targets[current.i];
+  replayAnimation(app.querySelector('.question'), 'bump');
+  speak(`${target.say}、どれかな？`);
+}
+
+function pickChoice(btn) {
+  const q = current;
+  if (q.locked || btn.disabled) return;
+  const target = q.targets[q.i];
+  const picked = WORD_BY_ID[btn.dataset.id];
+
+  if (picked.id === target.id) {
+    q.locked = true;
+    btn.classList.add('correct');
+    app.querySelectorAll('.choice').forEach((el) => {
+      if (el !== btn) el.classList.add('faded');
+    });
+    chime('ok');
+    burst(btn);
+    speak([pickOne(PRAISES), target.say], () => later(nextQuestion, 500));
+  } else {
+    // まちがえても せめない。なまえを おしえて もういちど きく
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    speak([`これは、${picked.say}`, `${target.say}、どれかな？`]);
+  }
+}
+
+function nextQuestion() {
+  if (view !== 'quiz') return;
+  current.i++;
+  if (current.i >= current.targets.length) renderResult();
+  else renderQuestion();
+}
+
+/* けっか */
+function renderResult() {
+  const { catId, cat } = current;
+  const flower = FLOWERS[state.flowers % FLOWERS.length];
+  state.flowers++;
+  saveState();
+  const shown = Math.min(state.flowers, 30);
+  const garden = Array.from({ length: shown }, (_, n) => FLOWERS[(state.flowers - shown + n) % FLOWERS.length]);
+  current = { catId, cat };
+  setView(
+    'result',
+    `
+    <main class="result">
+      <div class="result-flower">${flower}</div>
+      <h1>よくできました！</h1>
+      <p class="result-sub">おはなが さいたよ</p>
+      <div class="garden" aria-label="あつめた おはな ${state.flowers}こ">${garden.map((f) => `<span>${f}</span>`).join('')}</div>
+    </main>
+    <footer class="foot result-foot">
+      <button class="wide-btn" data-act="quiz" data-id="${catId}">
+        <span class="wide-emoji">🔁</span><span>もういっかい</span>
+      </button>
+      <button class="wide-btn ghost" data-act="${cat ? 'cat' : 'home'}" data-id="${cat ? cat.id : ''}" data-quiet="1">
+        <span class="wide-emoji">🏠</span><span>おしまい</span>
+      </button>
+    </footer>`
+  );
+  chime('fanfare');
+  speak(['よくできました！', 'お花が、咲いたよ']);
+  later(() => {
+    const el = app.querySelector('.result-flower');
+    if (el) burst(el, ['🌸', '✨', '🌼', '⭐']);
+  }, 250);
+}
+
+/* せってい（おとな向け） */
+function seg(name, value, options) {
+  return `<div class="seg" role="group">${options
+    .map(
+      ([v, text]) =>
+        `<button data-act="set" data-name="${name}" data-value="${v}" class="${String(value) === String(v) ? 'on' : ''}">${text}</button>`
+    )
+    .join('')}</div>`;
+}
+
+function renderSettings() {
+  const keepScroll = view === 'settings' ? app.querySelector('.scroll')?.scrollTop || 0 : 0;
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const voice = pickVoice();
+  const voiceBlock = !synth
+    ? '<p class="note warn">このブラウザは音声の読み上げに対応していません。</p>'
+    : !jaVoices.length
+      ? '<p class="note warn">日本語の声が見つかりません。端末の「設定」で日本語の読み上げ音声を追加してください。</p>'
+      : `<select class="select" data-name="voiceURI" aria-label="声">
+          <option value="">おまかせ（${voice ? voice.name : '標準'}）</option>
+          ${jaVoices
+            .map((v) => `<option value="${v.voiceURI}" ${v.voiceURI === settings.voiceURI ? 'selected' : ''}>${v.name}</option>`)
+            .join('')}
+        </select>`;
+
+  setView(
+    'settings',
+    `
+    <header class="bar">
+      <button class="round-btn" data-act="home" aria-label="もどる">${ICON.back}</button>
+      <h1>設定（保護者の方へ）</h1>
+      <span class="bar-spacer"></span>
+    </header>
+    <main class="scroll settings">
+      <section>
+        <h2>声</h2>
+        ${voiceBlock}
+        <button class="small-btn" data-act="test-voice">🔊 ためしに聞く</button>
+      </section>
+      <section>
+        <h2>話す速さ</h2>
+        ${seg('rate', settings.rate, [['slow', 'ゆっくり'], ['normal', 'ふつう'], ['fast', 'はやめ']])}
+      </section>
+      <section>
+        <h2>クイズの選択肢の数</h2>
+        ${seg('choices', settings.choices, [[2, '2つ'], [3, '3つ'], [4, '4つ']])}
+        <p class="note">はじめは2つがおすすめです。慣れてきたら増やしてみてください。</p>
+      </section>
+      <section>
+        <h2>ひとこと（例：「わんわん！」）も読む</h2>
+        ${seg('hint', settings.hint, [[true, 'オン'], [false, 'オフ']])}
+      </section>
+      <section>
+        <h2>効果音</h2>
+        ${seg('sfx', settings.sfx, [[true, 'オン'], [false, 'オフ']])}
+      </section>
+      <section>
+        <h2>あつめたお花：${state.flowers}こ</h2>
+        <button class="small-btn danger" data-act="reset-flowers">お花をリセットする</button>
+      </section>
+      <section class="help">
+        <h2>使い方のヒント</h2>
+        <ul>
+          ${standalone ? '' : '<li><b>ホーム画面に追加：</b>Safariの共有ボタン（四角から上向きの矢印）→「ホーム画面に追加」で、アプリのように起動できます。一度開けばオフラインでも使えます。</li>'}
+          <li><b>音が出ないとき：</b>本体の音量と消音モードを確認し、絵をもう一度タップしてください。</li>
+          <li><b>声をきれいにする：</b>iPhoneの「設定」→「アクセシビリティ」→「読み上げコンテンツ」→「声」→「日本語」で高品質な声をダウンロードすると、上の「声」で選べるようになります。</li>
+          <li><b>いっしょに遊ぶ：</b>読み上げのあとに、おうちの方もことばをくり返してあげると効果的です。</li>
+        </ul>
+        <p class="version">ことばのたね v${VERSION}</p>
+      </section>
+    </main>`
+  );
+  app.querySelector('.scroll').scrollTop = keepScroll;
+}
+
+function applySetting(name, raw) {
+  const value = raw === 'true' ? true : raw === 'false' ? false : /^\d+$/.test(raw) ? Number(raw) : raw;
+  settings[name] = value;
+  saveState();
+  renderSettings();
+}
+
+/* ---------- そうさ ---------- */
+
+app.addEventListener('click', (event) => {
+  const btn = event.target.closest('[data-act]');
+  if (!btn || !app.contains(btn)) return;
+  const { act, id } = btn.dataset;
+
+  switch (act) {
+    case 'home':
+      stopSpeech();
+      renderHome();
+      break;
+    case 'cat':
+      // さいしょの タップで こえを だして、iOS の おんせいを つかえるように する
+      if (btn.dataset.quiet) stopSpeech();
+      else speak(CAT_BY_ID[id].name);
+      renderCategory(id);
+      break;
+    case 'card':
+      renderCard(current.cat.id, Number(btn.dataset.index), 'pop');
+      break;
+    case 'prev':
+      renderCard(current.cat.id, current.index - 1, 'from-left');
+      break;
+    case 'next':
+      renderCard(current.cat.id, current.index + 1, 'from-right');
+      break;
+    case 'say':
+      replayAnimation(app.querySelector('.big-card .pic'), 'wiggle');
+      speak(wordParts(current.word));
+      break;
+    case 'quiz':
+      startQuiz(id);
+      break;
+    case 'ask':
+      askQuestion();
+      break;
+    case 'pick':
+      pickChoice(btn);
+      break;
+    case 'set':
+      applySetting(btn.dataset.name, btn.dataset.value);
+      break;
+    case 'test-voice':
+      speak(['こんにちは。ことばのたねです。', '犬', 'わんわん！']);
+      break;
+    case 'reset-flowers':
+      if (window.confirm('あつめたお花を0こに戻しますか？')) {
+        state.flowers = 0;
+        saveState();
+        renderSettings();
+      }
+      break;
+  }
+});
+
+app.addEventListener('change', (event) => {
+  const el = event.target.closest('select[data-name]');
+  if (el) applySetting(el.dataset.name, el.value);
+});
+
+// ながおしで せってい を ひらく（こどもが まちがえて ひらかないように）
+let holdTimer = 0;
+let holdBtn = null;
+
+function cancelHold(showHelp) {
+  if (!holdBtn) return;
+  clearTimeout(holdTimer);
+  holdBtn.classList.remove('holding');
+  holdBtn = null;
+  if (showHelp) toast('⚙️ せっていは おとなのひとが ながおし');
+}
+
+app.addEventListener('pointerdown', (event) => {
+  const btn = event.target.closest('[data-hold]');
+  if (!btn) return;
+  holdBtn = btn;
+  btn.classList.add('holding');
+  holdTimer = setTimeout(() => {
+    cancelHold(false);
+    stopSpeech();
+    renderSettings();
+  }, HOLD_MS);
+});
+app.addEventListener('pointerup', () => cancelHold(true));
+app.addEventListener('pointercancel', () => cancelHold(false));
+app.addEventListener('pointerleave', () => cancelHold(false));
+app.addEventListener('contextmenu', (event) => event.preventDefault());
+
+// カードは スワイプでも めくれる
+let swipeStart = null;
+app.addEventListener(
+  'touchstart',
+  (event) => {
+    swipeStart = view === 'card' && event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+  },
+  { passive: true }
+);
+app.addEventListener(
+  'touchend',
+  (event) => {
+    if (!swipeStart || view !== 'card') return;
+    const t = event.changedTouches[0];
+    const dx = t.clientX - swipeStart.x;
+    const dy = t.clientY - swipeStart.y;
+    swipeStart = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) renderCard(current.cat.id, current.index + 1, 'from-right');
+    else renderCard(current.cat.id, current.index - 1, 'from-left');
+  },
+  { passive: true }
+);
+
+// ピンチや ダブルタップでの かくだいを ふせぐ
+document.addEventListener('gesturestart', (event) => event.preventDefault());
+document.addEventListener('dblclick', (event) => event.preventDefault());
+// iOS で :active の みためを ゆうこうに する
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopSpeech();
+});
+
+/* ---------- きどう ---------- */
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+renderHome();
