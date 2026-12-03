@@ -1,6 +1,6 @@
 import { CATEGORIES, ALL_WORDS } from './words.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const STORE_KEY = 'kotoba-no-tane:v1';
 const ROUND = 5; // クイズ1回の もんだい数
 const HOLD_MS = 1200; // せってい を ひらく ながおし時間
@@ -12,6 +12,19 @@ const RATES = { slow: 0.7, normal: 0.85, fast: 1.0 };
 const PRAISES = ['せいかい！', 'すごい！', 'やったね！', 'じょうず！', 'ぴんぽーん！'];
 const FLOWERS = ['🌷', '🌸', '🌻', '🌼', '🌺'];
 
+// カードの絵の うごき（なかまごと）
+const MOTION = {
+  animals: 'hop',
+  creatures: 'swim',
+  food: 'munch',
+  produce: 'roll',
+  vehicles: 'drive',
+  body: 'pulse',
+  things: 'swing',
+  nature: 'float',
+  colors: 'pulse',
+};
+
 const app = document.getElementById('app');
 const fx = document.getElementById('fx');
 const toastEl = document.getElementById('toast');
@@ -21,6 +34,7 @@ const toastEl = document.getElementById('toast');
 const DEFAULTS = {
   settings: { voiceURI: '', rate: 'normal', choices: 2, hint: true, sfx: true },
   flowers: 0,
+  words: {}, // ことばごとの きろく { id: { s: きいた回数, c: クイズで1回で当てた回数 } }
 };
 
 function loadState() {
@@ -29,6 +43,7 @@ function loadState() {
     return {
       settings: { ...DEFAULTS.settings, ...(raw.settings || {}) },
       flowers: Number.isFinite(raw.flowers) ? raw.flowers : 0,
+      words: raw.words && typeof raw.words === 'object' ? raw.words : {},
     };
   } catch {
     return structuredClone(DEFAULTS);
@@ -45,6 +60,23 @@ function saveState() {
 
 const state = loadState();
 const settings = state.settings;
+
+function record(id, key) {
+  const rec = state.words[id] || (state.words[id] = { s: 0, c: 0 });
+  rec[key] = (rec[key] || 0) + 1;
+  saveState();
+}
+
+const isKnown = (word) => (state.words[word.id]?.c || 0) > 0;
+const isHeard = (word) => isKnown(word) || (state.words[word.id]?.s || 0) > 0;
+
+// なかまの そだちぐあい（クイズで当てた ことばの わりあい）
+function growth(cat) {
+  const known = cat.words.filter(isKnown).length;
+  if (!known) return '';
+  if (known >= cat.words.length) return '🌸';
+  return known * 2 >= cat.words.length ? '🌿' : '🌱';
+}
 
 /* ---------- おんせい（Web Speech API） ---------- */
 
@@ -91,29 +123,50 @@ if (synth) {
 /**
  * テキスト（または配列）を じゅんばんに よみあげる。
  * onDone は よみおわり（またはタイムアウト）で 1回だけ よばれる。
+ * onStart は こえが ではじめる ころに 1回だけ よばれる（絵や文字を うごかす合図）。
  */
-function speak(parts, onDone) {
+function setSpeaking(on) {
+  document.body.classList.toggle('speaking', on);
+}
+
+function speak(parts, onDone, onStart) {
   const token = ++speakToken;
   const texts = (Array.isArray(parts) ? parts : [parts]).filter(Boolean);
   const rate = RATES[settings.rate] || RATES.normal;
 
   let finished = false;
+  let started = false;
   let fallback = 0;
+  let startTimer = 0;
+  const start = () => {
+    if (started || finished || token !== speakToken) return;
+    started = true;
+    clearTimeout(startTimer);
+    if (onStart) onStart();
+  };
   const done = () => {
     if (finished) return;
     finished = true;
     clearTimeout(fallback);
-    if (token === speakToken && onDone) onDone();
+    clearTimeout(startTimer);
+    if (token !== speakToken) return;
+    setSpeaking(false);
+    if (onDone) onDone();
   };
 
   // onend が来ない端末のための保険
   const estimate = texts.reduce((ms, t) => ms + 700 + t.length * 230, 0) / rate;
   fallback = setTimeout(done, synth && texts.length ? estimate + 1500 : 500);
 
-  if (!synth || !texts.length) return;
+  if (!synth || !texts.length) {
+    start();
+    return;
+  }
 
   const run = () => {
     if (token !== speakToken) return;
+    setSpeaking(true);
+    startTimer = setTimeout(start, 350); // onstart が来ない端末のための保険
     const voice = pickVoice();
     liveUtterances = texts.map((text, i) => {
       const u = new SpeechSynthesisUtterance(text);
@@ -121,6 +174,7 @@ function speak(parts, onDone) {
       if (voice) u.voice = voice;
       u.rate = rate;
       u.pitch = 1.05;
+      if (i === 0) u.onstart = start;
       if (i === texts.length - 1) {
         u.onend = done;
         u.onerror = done;
@@ -146,6 +200,7 @@ function speak(parts, onDone) {
 
 function stopSpeech() {
   speakToken++;
+  setSpeaking(false);
   if (synth) synth.cancel();
 }
 
@@ -244,6 +299,72 @@ function burst(fromEl, symbols = ['⭐', '✨', '🌟']) {
   }
 }
 
+const CONFETTI_COLORS = ['#EF5350', '#FFB300', '#66BB6A', '#42A5F5', '#AB47BC', '#FF8A65'];
+
+function confetti() {
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti';
+    s.style.left = `${Math.random() * 100}%`;
+    s.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    s.style.setProperty('--dx', `${(Math.random() - 0.5) * 120}px`);
+    s.style.setProperty('--spin', `${(Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 540)}deg`);
+    s.style.animationDuration = `${1.5 + Math.random() * 0.9}s`;
+    s.style.animationDelay = `${Math.random() * 0.35}s`;
+    if (i % 3 === 0) s.style.borderRadius = '50%';
+    fx.appendChild(s);
+    setTimeout(() => s.remove(), 3000);
+  }
+}
+
+// はなまる（うずまき + はなびら）を 1本の線で かく
+const HANAMARU = (() => {
+  const pt = (r, deg) => {
+    const a = (deg * Math.PI) / 180;
+    return `${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`;
+  };
+  const turns = 810;
+  let d = `M${pt(2, -90)}`;
+  for (let a = 15; a <= turns; a += 15) d += `L${pt(2 + (24 * a) / turns, a - 90)}`;
+  const petals = 8;
+  d += `L${pt(33, 0)}`;
+  for (let i = 1; i <= petals; i++) d += `A12.8 12.8 0 0 1 ${pt(33, (360 / petals) * i)}`;
+  return `<svg class="hanamaru" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`;
+})();
+
+// ことばを 1拍ずつに わける（「きゅ」「しゃ」などは ひとまとめ）
+function moras(kana) {
+  const out = [];
+  for (const ch of kana) {
+    if (out.length && /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/.test(ch)) out[out.length - 1] += ch;
+    else out.push(ch);
+  }
+  return out;
+}
+
+// 読み上げに あわせて 1拍ずつ はねる ことば
+function singWord(tag, cls, kana) {
+  const beat = Math.round(165 / (RATES[settings.rate] || RATES.normal));
+  return `<${tag} class="${cls} moras" style="--n:${Math.max(kana.length, 4)};--beat:${beat}ms">${moras(kana)
+    .map((m, k) => `<i style="--k:${k}">${m}</i>`)
+    .join('')}</${tag}>`;
+}
+
+function gardenPatch(max) {
+  const shown = Math.min(state.flowers, max);
+  const flowers = Array.from({ length: shown }, (_, n) => FLOWERS[(state.flowers - shown + n) % FLOWERS.length]);
+  return `
+    <div class="patch${shown ? '' : ' empty'}" aria-label="あつめた おはな ${state.flowers}こ">
+      <div class="patch-flowers">
+        ${
+          shown
+            ? flowers.map((f, n) => `<span style="--i:${n}"${n === shown - 1 ? ' class="newest"' : ''}>${f}</span>`).join('')
+            : '<span class="sprout">🌱</span><em>クイズで おはなが さくよ</em>'
+        }
+      </div>
+    </div>`;
+}
+
 const ICON = {
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -270,6 +391,7 @@ let current = {}; // いまの がめんの じょうたい
 function setView(name, html) {
   clearTimers();
   toastEl.classList.remove('show');
+  fx.textContent = '';
   view = name;
   document.body.dataset.view = name;
   app.innerHTML = html;
@@ -294,17 +416,20 @@ function renderHome() {
     </header>
     <main class="scroll">
       <div class="grid cat-grid">
-        ${CATEGORIES.map(
-          (cat) => `
-          <button class="tile" data-act="cat" data-id="${cat.id}" style="--bg:${cat.color}">
-            <span class="pic">${cat.emoji}</span>
+        ${CATEGORIES.map((cat, n) => {
+          const stage = growth(cat);
+          return `
+          <button class="tile" data-act="cat" data-id="${cat.id}" style="--bg:${cat.color};--i:${n}">
+            <span class="pic bob">${cat.emoji}</span>
             ${label(cat.name)}
-          </button>`
-        ).join('')}
+            ${stage ? `<span class="badge">${stage}</span>` : ''}
+          </button>`;
+        }).join('')}
       </div>
       <button class="wide-btn" data-act="quiz" data-id="all">
         <span class="wide-emoji">🎲</span><span>ぜんぶ まぜて クイズ</span>
       </button>
+      ${gardenPatch(8)}
     </main>`
   );
 }
@@ -326,9 +451,10 @@ function renderCategory(catId) {
         ${cat.words
           .map(
             (word, i) => `
-          <button class="tile" data-act="card" data-index="${i}" style="--bg:${cat.color}">
+          <button class="tile" data-act="card" data-index="${i}" style="--bg:${cat.color};--i:${i}">
             ${pic(word)}
             ${label(word.kana)}
+            ${isKnown(word) ? '<span class="badge">⭐</span>' : ''}
           </button>`
           )
           .join('')}
@@ -359,8 +485,9 @@ function renderCard(catId, index, direction = '') {
     </header>
     <main class="card-stage">
       <button class="big-card ${direction}" data-act="say" style="--bg:${cat.color}" aria-label="${word.kana}">
-        ${pic(word)}
-        <span class="word" style="--n:${Math.max(word.kana.length, 4)}">${word.kana}</span>
+        <span class="pic-wrap"><span class="pic-float m-${MOTION[cat.id] || 'pulse'}">${pic(word)}</span></span>
+        ${singWord('span', 'word', word.kana)}
+        ${word.eg?.length ? `<span class="eg">${word.eg.map((e, k) => `<i style="--k:${k}">${e}</i>`).join('')}</span>` : ''}
         <span class="hint">${word.hint}</span>
       </button>
     </main>
@@ -370,7 +497,16 @@ function renderCard(catId, index, direction = '') {
       <button class="round-btn big" data-act="next" aria-label="つぎ">${ICON.next}</button>
     </footer>`
   );
-  speak(wordParts(word));
+  record(word.id, 's');
+  sayCard();
+}
+
+// カードを よみあげて、絵と 文字を うごかす
+function sayCard() {
+  speak(wordParts(current.word), null, () => {
+    replayAnimation(app.querySelector('.big-card .pic'), 'do');
+    replayAnimation(app.querySelector('.big-card .word'), 'sing');
+  });
 }
 
 /* クイズ */
@@ -394,6 +530,7 @@ function renderQuestion() {
   const others = shuffle(q.pool.filter((w) => w.id !== target.id)).slice(0, settings.choices - 1);
   q.options = shuffle([target, ...others]);
   q.locked = false;
+  q.missed = false;
   const bg = q.cat ? q.cat.color : '#F1ECE2';
   setView(
     'quiz',
@@ -401,14 +538,14 @@ function renderQuestion() {
     <header class="bar">
       <button class="round-btn" data-act="${q.cat ? 'cat' : 'home'}" data-id="${q.cat ? q.cat.id : ''}" data-quiet="1" aria-label="やめる">${ICON.back}</button>
       <div class="dots" aria-label="${q.targets.length}もん中 ${q.i + 1}もんめ">
-        ${q.targets.map((_, n) => `<i class="${n < q.i ? 'done' : n === q.i ? 'now' : ''}"></i>`).join('')}
+        ${q.targets.map((_, n) => `<i class="${n < q.i ? 'done' : n === q.i ? 'now' : ''}">${n < q.i ? '🌱' : ''}</i>`).join('')}
       </div>
       <span class="bar-spacer"></span>
     </header>
     <main class="quiz-stage">
       <button class="question" data-act="ask" aria-label="もんだいを もういちど きく">
         <span class="q-speaker">${ICON.speaker}</span>
-        <span class="q-text"><b style="--n:${Math.max(target.kana.length, 4)}">${target.kana}</b><span>は どれかな？</span></span>
+        <span class="q-text">${singWord('b', 'q-word', target.kana)}<span>は どれかな？</span></span>
       </button>
       <div class="choices n${q.options.length}">
         ${q.options
@@ -416,6 +553,7 @@ function renderQuestion() {
             (word) => `
           <button class="tile choice" data-act="pick" data-id="${word.id}" style="--bg:${bg}" aria-label="${word.kana}">
             ${pic(word)}
+            <span class="name">${word.kana}</span>
           </button>`
           )
           .join('')}
@@ -428,7 +566,7 @@ function renderQuestion() {
 function askQuestion() {
   const target = current.targets[current.i];
   replayAnimation(app.querySelector('.question'), 'bump');
-  speak(`${target.say}、どれかな？`);
+  speak(`${target.say}、どれかな？`, null, () => replayAnimation(app.querySelector('.q-word'), 'sing'));
 }
 
 function pickChoice(btn) {
@@ -443,11 +581,19 @@ function pickChoice(btn) {
     app.querySelectorAll('.choice').forEach((el) => {
       if (el !== btn) el.classList.add('faded');
     });
+    btn.insertAdjacentHTML('beforeend', HANAMARU);
+    const dot = app.querySelector('.dots i.now');
+    if (dot) {
+      dot.className = 'done fresh';
+      dot.textContent = '🌱';
+    }
+    record(target.id, q.missed ? 's' : 'c');
     chime('ok');
     burst(btn);
     speak([pickOne(PRAISES), target.say], () => later(nextQuestion, 500));
   } else {
     // まちがえても せめない。なまえを おしえて もういちど きく
+    q.missed = true;
     btn.classList.add('wrong');
     btn.disabled = true;
     speak([`これは、${picked.say}`, `${target.say}、どれかな？`]);
@@ -467,17 +613,15 @@ function renderResult() {
   const flower = FLOWERS[state.flowers % FLOWERS.length];
   state.flowers++;
   saveState();
-  const shown = Math.min(state.flowers, 30);
-  const garden = Array.from({ length: shown }, (_, n) => FLOWERS[(state.flowers - shown + n) % FLOWERS.length]);
   current = { catId, cat };
   setView(
     'result',
     `
     <main class="result">
-      <div class="result-flower">${flower}</div>
+      <div class="result-hero"><span class="rays"></span><div class="result-flower">${flower}</div></div>
       <h1>よくできました！</h1>
       <p class="result-sub">おはなが さいたよ</p>
-      <div class="garden" aria-label="あつめた おはな ${state.flowers}こ">${garden.map((f) => `<span>${f}</span>`).join('')}</div>
+      ${gardenPatch(14)}
     </main>
     <footer class="foot result-foot">
       <button class="wide-btn" data-act="quiz" data-id="${catId}">
@@ -489,6 +633,7 @@ function renderResult() {
     </footer>`
   );
   chime('fanfare');
+  confetti();
   speak(['よくできました！', 'お花が、咲いたよ']);
   later(() => {
     const el = app.querySelector('.result-flower');
@@ -510,6 +655,8 @@ function renderSettings() {
   const keepScroll = view === 'settings' ? app.querySelector('.scroll')?.scrollTop || 0 : 0;
   const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const voice = pickVoice();
+  const heardAll = ALL_WORDS.filter(isHeard).length;
+  const knownAll = ALL_WORDS.filter(isKnown).length;
   const voiceBlock = !synth
     ? '<p class="note warn">このブラウザは音声の読み上げに対応していません。</p>'
     : !jaVoices.length
@@ -551,6 +698,28 @@ function renderSettings() {
       <section>
         <h2>効果音</h2>
         ${seg('sfx', settings.sfx, [[true, 'オン'], [false, 'オフ']])}
+      </section>
+      <section class="records">
+        <h2>ことばのきろく</h2>
+        <div class="stats">
+          <div class="stat"><b>${heardAll}</b><small> / ${ALL_WORDS.length}語</small><span><i class="sw heard"></i>カードで聞いた</span></div>
+          <div class="stat"><b>${knownAll}</b><small> / ${ALL_WORDS.length}語</small><span><i class="sw known"></i>クイズで当てた</span></div>
+        </div>
+        <div class="rec-list">
+          ${CATEGORIES.map((cat) => {
+            const total = cat.words.length;
+            const heard = cat.words.filter(isHeard).length;
+            const known = cat.words.filter(isKnown).length;
+            return `
+            <div class="rec-row" aria-label="${cat.name}：聞いた ${heard}語、当てた ${known}語（全${total}語）">
+              <span class="rec-name"><span class="rec-emoji">${cat.emoji}</span>${cat.name}</span>
+              <span class="meter"><i class="heard" style="width:${(heard / total) * 100}%"></i><i class="known" style="width:${(known / total) * 100}%"></i></span>
+              <span class="rec-num"><i class="sw heard"></i>${heard}<i class="sw known"></i>${known}<small>/${total}</small></span>
+            </div>`;
+          }).join('')}
+        </div>
+        <p class="note">「当てた」は、クイズで1回目に正しく選べたことばの数です。ホームの絵には 🌱→🌿→🌸、ずかんの絵には ⭐ がつきます。</p>
+        <button class="small-btn danger" data-act="reset-words">きろくをリセットする</button>
       </section>
       <section>
         <h2>あつめたお花：${state.flowers}こ</h2>
@@ -606,8 +775,7 @@ app.addEventListener('click', (event) => {
       renderCard(current.cat.id, current.index + 1, 'from-right');
       break;
     case 'say':
-      replayAnimation(app.querySelector('.big-card .pic'), 'wiggle');
-      speak(wordParts(current.word));
+      sayCard();
       break;
     case 'quiz':
       startQuiz(id);
@@ -623,6 +791,13 @@ app.addEventListener('click', (event) => {
       break;
     case 'test-voice':
       speak(['こんにちは。ことばのたねです。', '犬', 'わんわん！']);
+      break;
+    case 'reset-words':
+      if (window.confirm('ことばのきろくを消しますか？')) {
+        state.words = {};
+        saveState();
+        renderSettings();
+      }
       break;
     case 'reset-flowers':
       if (window.confirm('あつめたお花を0こに戻しますか？')) {

@@ -2,7 +2,7 @@
 // アプリ一式をキャッシュして、オフラインでも起動できるようにする。
 // ファイルを更新したら CACHE の番号を上げると、古いキャッシュが確実に入れ替わる。
 
-const CACHE = 'kotoba-no-tane-v1';
+const CACHE = 'kotoba-no-tane-v2';
 
 const ASSETS = [
   './',
