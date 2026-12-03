@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <defs>
-    <radialGradient id="skin" cx="38%" cy="40%" r="70%">
+    <radialGradient id="skin" cx="34%" cy="36%" r="74%">
       <stop offset="0" stop-color="#ffdcc0"/>
       <stop offset=".3" stop-color="#ff94a0"/>
       <stop offset=".7" stop-color="#ea4c74"/>

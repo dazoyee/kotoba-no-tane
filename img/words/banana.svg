@@ -15,6 +15,7 @@
       <stop offset="1" stop-color="#4f3a14"/>
     </linearGradient>
   </defs>
+  <g transform="translate(9 2)">
   <g transform="translate(150 30) rotate(31) scale(.88) translate(-150 -30)">
     <path d="M140 30l14-2c4 16 10 24 12 38 10 46-26 98-94 118-6 2-12-3-8-8 36-20 58-60 61-106 1-16 9-26 15-40z" fill="url(#peelB)"/>
     <path d="M133 78c-4 40-24 70-56 90" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
@@ -33,4 +34,5 @@
   <ellipse cx="66" cy="180.5" rx="5" ry="3.8" fill="#4a3210"/>
   <path d="M128 40c4-10 8-18 8-24l22-4c2 8 4 18 2 30-10 6-22 6-32-2z" fill="url(#crown)"/>
   <path d="M136 16l22-4c1 3 1 5 1 7l-23 3z" fill="#3a2a0e"/>
+  </g>
 </svg>

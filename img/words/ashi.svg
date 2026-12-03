@@ -27,7 +27,6 @@
   <path d="M112 16c2 26 4 44 0 58-6 12-20 16-34 22-22 10-40 28-50 48-8 16-2 34 18 36 34 4 84 2 114 0 16-2 26-14 24-30-2-18-14-30-18-52-4-26 2-52 4-82-18-8-40-8-58 0z" fill="#cf9069" transform="translate(1.5 2)"/>
   <path d="M112 16c2 26 4 44 0 58-6 12-20 16-34 22-22 10-40 28-50 48-8 16-2 34 18 36 34 4 84 2 114 0 16-2 26-14 24-30-2-18-14-30-18-52-4-26 2-52 4-82-18-8-40-8-58 0z" fill="url(#skin)"/>
   <!-- かかとの あかみ・うらの かげ -->
-  <path d="M40 178c36 4 90 3 120 1 10-1 18-7 22-15-8 6-18 8-30 8-40 2-80 2-114-2-2 4-2 6 2 8z" fill="#cf9069" opacity=".3"/>
   <ellipse cx="166" cy="156" rx="17" ry="19" fill="url(#red)"/>
   <!-- くるぶし -->
   <ellipse cx="144" cy="110" rx="14" ry="13" fill="url(#puff)"/>
@@ -36,26 +35,22 @@
   <ellipse cx="82" cy="124" rx="34" ry="15" transform="rotate(-28 82 124)" fill="url(#puff)"/>
   <path d="M110 78c8 5 20 6 30 3" fill="none" stroke="#dca27c" stroke-width="2" stroke-linecap="round" opacity=".7"/>
   <!-- ゆび（小さいほうから） -->
-  <g fill="#cf9069">
-    <ellipse cx="67.500" cy="100.500" rx="10" ry="8.500" transform="rotate(-42 67.500 100.500)"/>
-    <ellipse cx="55.500" cy="109.500" rx="11" ry="9" transform="rotate(-36 55.500 109.500)"/>
-    <ellipse cx="45.500" cy="121.500" rx="12" ry="9.500" transform="rotate(-28 45.500 121.500)"/>
-    <ellipse cx="37.500" cy="137" rx="13.500" ry="10.500" transform="rotate(-20 37.500 137)"/>
-  </g>
-  <g fill="url(#toe)">
-    <ellipse cx="66" cy="99" rx="9.500" ry="8" transform="rotate(-42 66 99)"/>
-    <ellipse cx="54" cy="108" rx="10.500" ry="8.500" transform="rotate(-36 54 108)"/>
-    <ellipse cx="44" cy="120" rx="11.500" ry="9" transform="rotate(-28 44 120)"/>
-    <ellipse cx="36" cy="135.500" rx="13" ry="10" transform="rotate(-20 36 135.500)"/>
-  </g>
-  <ellipse cx="35.500" cy="161" rx="21.500" ry="16.500" transform="rotate(-12 35.500 161)" fill="#cf9069"/>
-  <ellipse cx="34" cy="159.500" rx="21" ry="16" transform="rotate(-12 34 159.500)" fill="url(#toe)"/>
+  <ellipse cx="69.5" cy="99.8" rx="13.1" ry="9.1" transform="rotate(-32 69.5 99.8)" fill="#cf9069"/>
+  <ellipse cx="68" cy="98" rx="12.5" ry="8.5" transform="rotate(-32 68 98)" fill="url(#toe)"/>
+  <ellipse cx="57.5" cy="109.8" rx="14.6" ry="9.6" transform="rotate(-26 57.5 109.8)" fill="#cf9069"/>
+  <ellipse cx="56" cy="108" rx="14" ry="9" transform="rotate(-26 56 108)" fill="url(#toe)"/>
+  <ellipse cx="47.5" cy="122.8" rx="15.6" ry="10.1" transform="rotate(-20 47.5 122.8)" fill="#cf9069"/>
+  <ellipse cx="46" cy="121" rx="15" ry="9.5" transform="rotate(-20 46 121)" fill="url(#toe)"/>
+  <ellipse cx="39.5" cy="138.8" rx="16.6" ry="10.6" transform="rotate(-14 39.5 138.8)" fill="#cf9069"/>
+  <ellipse cx="38" cy="137" rx="16" ry="10" transform="rotate(-14 38 137)" fill="url(#toe)"/>
+  <ellipse cx="37.5" cy="161.8" rx="22.6" ry="15.6" transform="rotate(-8 37.5 161.8)" fill="#cf9069"/>
+  <ellipse cx="36" cy="160" rx="22" ry="15" transform="rotate(-8 36 160)" fill="url(#toe)"/>
   <!-- つめ -->
   <g fill="url(#nail)" stroke="#e8a08a" stroke-width=".8">
-    <ellipse cx="62" cy="96" rx="4" ry="3.200" transform="rotate(-42 62 96)"/>
-    <ellipse cx="49.500" cy="105" rx="4.600" ry="3.600" transform="rotate(-36 49.500 105)"/>
-    <ellipse cx="38.500" cy="117" rx="5.200" ry="4" transform="rotate(-28 38.500 117)"/>
-    <ellipse cx="30" cy="133" rx="6" ry="4.600" transform="rotate(-20 30 133)"/>
-    <ellipse cx="25" cy="156" rx="9" ry="7" transform="rotate(-12 25 156)"/>
+    <ellipse cx="63.1" cy="100.1" rx="4.2" ry="3.2" transform="rotate(-32 63.1 100.1)"/>
+    <ellipse cx="50" cy="109.9" rx="4.8" ry="3.6" transform="rotate(-26 50 109.9)"/>
+    <ellipse cx="39.3" cy="122.4" rx="5.4" ry="4" transform="rotate(-20 39.3 122.4)"/>
+    <ellipse cx="30.7" cy="137.8" rx="6" ry="4.6" transform="rotate(-14 30.7 137.8)"/>
+    <ellipse cx="25.6" cy="160.5" rx="9" ry="7" transform="rotate(-8 25.6 160.5)"/>
   </g>
 </svg>

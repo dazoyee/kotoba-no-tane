@@ -18,8 +18,6 @@
     <clipPath id="eye"><path d="M37 109C44 91 72 87 83 111 74 124 48 126 37 109z"/></clipPath>
   </defs>
   <path d="M100 46c50-2 90 20 90 54s-38 54-90 52c-52 2-90-18-90-52s40-56 90-54z" fill="url(#skin)"/>
-  <!-- はなすじ -->
-  <ellipse cx="100" cy="118" rx="9" ry="26" fill="#fff" opacity=".22"/>
   <!-- ひだりめ -->
   <g>
     <path d="M30 102C42 82 74 80 88 104c-8-10-40-14-58-2z" fill="#dca27c" opacity=".55"/>

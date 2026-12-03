@@ -10,7 +10,7 @@
       <stop offset="1" stop-color="#37872b"/>
     </linearGradient>
   </defs>
-  <g transform="rotate(35 100 100)">
+  <g transform="translate(96 104) scale(.96) rotate(35) translate(-100 -100)">
     <g stroke-linejoin="round" stroke-width="4">
       <path transform="translate(100 60) rotate(-52) scale(.72) translate(-100 -62)" d="M100 62l-5-18-16-9 10-4-14-14 13-1-9-15 14 4 7-17 7 17 14-4-9 15 13 1-14 14 10 4-16 9z" fill="#2f7d28" stroke="#2f7d28"/>
       <path transform="translate(100 60) rotate(52) scale(.9) translate(-100 -62)" d="M100 62l-5-18-16-9 10-4-14-14 13-1-9-15 14 4 7-17 7 17 14-4-9 15 13 1-14 14 10 4-16 9z" fill="#2f7d28" stroke="#2f7d28"/>

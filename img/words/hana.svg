@@ -42,7 +42,7 @@
   <ellipse cx="85" cy="134" rx="8.500" ry="5" transform="rotate(-18 85 134)" fill="url(#hole)"/>
   <ellipse cx="115" cy="134" rx="8.500" ry="5" transform="rotate(18 115 134)" fill="url(#hole)"/>
   <ellipse cx="95" cy="112" rx="15" ry="12" fill="url(#tip)"/>
-  <path d="M97 40c-1 20-2 38-4 52" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M96 56c-1 14-2 26-4 36" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
   <!-- にんちゅう -->
-  <path d="M95 158c-1 8-2 14-4 20M109 158c1 8 2 14 4 20" fill="none" stroke="#dca27c" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="101" cy="170" rx="8" ry="13" fill="#d1946e" opacity=".25"/>
 </svg>
