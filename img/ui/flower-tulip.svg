@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="tp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a6b"/>
+      <stop offset=".55" stop-color="#e5302f"/>
+      <stop offset="1" stop-color="#a51322"/>
+    </linearGradient>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ea4a42"/>
+      <stop offset="1" stop-color="#8f0f1e"/>
+    </linearGradient>
+    <linearGradient id="ts" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7cbb48"/>
+      <stop offset="1" stop-color="#3c7d2a"/>
+    </linearGradient>
+    <linearGradient id="tl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ad15c"/>
+      <stop offset="1" stop-color="#3a7f2b"/>
+    </linearGradient>
+  </defs>
+  <path d="M93 126c2 22 2 44 0 66h14c-2-22-2-44 0-66z" fill="url(#ts)"/>
+  <path d="M98 190c-6-28-24-46-50-52-2 26 14 48 50 52z" fill="url(#tl)"/>
+  <path d="M102 190c6-28 24-46 50-52 2 26-14 48-50 52z" fill="url(#tl)"/>
+  <path d="M52 16c-22 34-18 86 12 110 12 8 26 8 36 4-20-28-38-68-48-114z" fill="url(#tb)"/>
+  <path d="M148 16c22 34 18 86-12 110-12 8-26 8-36 4 20-28 38-68 48-114z" fill="url(#tb)"/>
+  <path d="M100 10c-28 26-40 68-30 100 6 16 16 24 30 24s24-8 30-24c10-32-2-74-30-100z" fill="url(#tp)"/>
+  <path d="M98 26c-12 22-16 54-10 84" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+</svg>

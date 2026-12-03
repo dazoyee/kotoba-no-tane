@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="hp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe03a"/>
+      <stop offset="1" stop-color="#f7a707"/>
+    </linearGradient>
+    <radialGradient id="hc" cx="38%" cy="34%" r="75%">
+      <stop offset="0" stop-color="#a3682a"/>
+      <stop offset=".6" stop-color="#6f3f17"/>
+      <stop offset="1" stop-color="#40220d"/>
+    </radialGradient>
+    <radialGradient id="hi" cx="40%" cy="36%" r="70%">
+      <stop offset="0" stop-color="#c58a35"/>
+      <stop offset="1" stop-color="#8a5620"/>
+    </radialGradient>
+  </defs>
+  <path d="M116.4 17.6L122.2 46.4L146.7 30.2L141.0 59.0L169.8 53.3L153.6 77.8L182.4 83.6L158.0 100.0L182.4 116.4L153.6 122.2L169.8 146.7L141.0 141.0L146.7 169.8L122.2 153.6L116.4 182.4L100.0 158.0L83.6 182.4L77.8 153.6L53.3 169.8L59.0 141.0L30.2 146.7L46.4 122.2L17.6 116.4L42.0 100.0L17.6 83.6L46.4 77.8L30.2 53.3L59.0 59.0L53.3 30.2L77.8 46.4L83.6 17.6L100.0 42.0z" fill="#e88d06" stroke="#e88d06" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="url(#hp)" stroke="#ef9a05" stroke-width="1.2">
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(22.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(45 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(67.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(90 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(112.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(135 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(157.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(180 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(202.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(225 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(247.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(270 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(292.5 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(315 100 100)"/>
+    <path d="M100 10c11 16 15 38 11 58H89c-4-20 0-42 11-58z" transform="rotate(337.5 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="42" fill="url(#hc)"/>
+  <circle cx="100" cy="100" r="36" fill="none" stroke="#3a1e0a" stroke-opacity=".5" stroke-width="5" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="100" r="22" fill="url(#hi)"/>
+  <circle cx="100" cy="100" r="16" fill="none" stroke="#5a3210" stroke-opacity=".5" stroke-width="4" stroke-dasharray="2.5 4"/>
+</svg>

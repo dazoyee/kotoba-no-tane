@@ -9,7 +9,6 @@
   --edge: rgba(74, 55, 40, 0.16);
   --radius: 22px;
   --gap: 10px;
-  --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   --text-font: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
 }
 
@@ -139,8 +138,10 @@ body[data-view="settings"] #scene {
   text-overflow: ellipsis;
 }
 
-.bar-emoji {
-  font-family: var(--emoji-font);
+.bar-pic {
+  display: inline-block;
+  font-size: 1.35em;
+  vertical-align: -0.28em;
   margin-right: 6px;
 }
 
@@ -191,7 +192,10 @@ body[data-view="settings"] #scene {
   border-radius: 999px;
   background: var(--card);
   box-shadow: 0 2px 0 var(--edge);
-  font-family: var(--emoji-font);
+}
+
+.flower-count .art {
+  font-size: 1.25rem;
 }
 
 .flower-count b {
@@ -286,21 +290,34 @@ body[data-view="settings"] #scene {
   gap: var(--gap);
 }
 
+/* 絵（SVG のイラスト）。大きさは 親の font-size で きめる */
+.art {
+  display: block;
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
 .pic {
-  font-family: var(--emoji-font);
-  font-weight: 400;
   line-height: 1;
   display: block;
 }
 
-/* いろ：えのぐの かたまり */
+/* いろ：つやのある えのぐの かたまり */
 .pic-color {
   width: 1em;
   height: 1em;
   border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
-  background: var(--c);
-  border: 0.045em solid rgba(74, 55, 40, 0.22);
-  box-shadow: inset 0.1em 0.12em 0 rgba(255, 255, 255, 0.4), inset -0.06em -0.08em 0 rgba(0, 0, 0, 0.1);
+  background:
+    radial-gradient(ellipse 34% 24% at 32% 26%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.26) 100%),
+    var(--c);
+  box-shadow: 0 0 0 0.012em rgba(74, 55, 40, 0.28), 0 0.05em 0.09em rgba(74, 55, 40, 0.28);
 }
 
 .tile {
@@ -326,17 +343,6 @@ body[data-view="settings"] #scene {
   animation-delay: calc(var(--i, 0) * 28ms);
 }
 
-.tile .pic,
-.big-card .pic,
-.result-flower {
-  filter: drop-shadow(0 0.05em 0 rgba(74, 55, 40, 0.14));
-}
-
-.tile .pic-color,
-.big-card .pic-color {
-  filter: none;
-}
-
 .pic.bob {
   animation: bob 2.8s ease-in-out infinite;
   animation-delay: calc(var(--i, 0) * -0.37s);
@@ -358,9 +364,7 @@ body[data-view="settings"] #scene {
   place-items: center;
   background: #fff;
   box-shadow: 0 2px 0 var(--edge);
-  font-family: var(--emoji-font);
-  font-size: 16px;
-  font-weight: 400;
+  font-size: 20px;
   line-height: 1;
 }
 
@@ -370,7 +374,7 @@ body[data-view="settings"] #scene {
 }
 
 .tile .pic {
-  font-size: clamp(40px, 13vw, 64px);
+  font-size: clamp(46px, 17vw, 80px);
 }
 
 .label {
@@ -412,11 +416,17 @@ body[data-view="settings"] #scene {
   box-shadow: 0 5px 0 var(--edge);
 }
 
-.wide-emoji {
-  font-family: var(--emoji-font);
-  font-size: 1.5rem;
-  font-weight: 400;
+.wide-pic {
+  flex: none;
+  font-size: 1.9rem;
+  line-height: 1;
   animation: jiggle 2.8s ease-in-out infinite;
+}
+
+.wide-pic.line svg {
+  display: block;
+  width: 1em;
+  height: 1em;
 }
 
 /* ボタンの うえを ひかりが とおる */
@@ -485,7 +495,7 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 }
 
 .big-card .pic {
-  font-size: min(48vw, 30vh, 240px);
+  font-size: min(62vw, 34vh, 300px);
 }
 
 /* 絵：ふわふわ うかんで、よみあげで うごく */
@@ -559,9 +569,7 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 .eg {
   display: flex;
   gap: 10px;
-  font-family: var(--emoji-font);
-  font-weight: 400;
-  font-size: min(11vw, 5.5vh, 48px);
+  font-size: min(13vw, 6.5vh, 56px);
   line-height: 1;
 }
 
@@ -652,10 +660,8 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
   place-items: center;
   background: #eadfc8;
   box-shadow: inset 0 -3px 0 rgba(74, 55, 40, 0.1);
-  font-family: var(--emoji-font);
   font-style: normal;
-  font-weight: 400;
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1;
 }
 
@@ -868,10 +874,8 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 
 .result-flower {
   position: relative;
-  font-family: var(--emoji-font);
-  font-weight: 400;
-  font-size: min(40vw, 22vh, 190px);
-  line-height: 1.1;
+  font-size: min(44vw, 24vh, 210px);
+  line-height: 1;
   transform-origin: 50% 90%;
   animation: grow 0.8s cubic-bezier(0.2, 1.4, 0.4, 1), sway 3.4s ease-in-out 0.8s infinite;
 }
@@ -905,13 +909,13 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 
 /* ちょうちょが とぶ */
 .patch:not(.empty)::after {
-  content: "🦋";
+  content: "";
   position: absolute;
   left: 4%;
   top: 28%;
-  font-family: var(--emoji-font);
-  font-size: 1.15rem;
-  line-height: 1;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: url("../img/ui/butterfly.svg") center / contain no-repeat;
   animation: butterfly 13s ease-in-out infinite, flap 0.28s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -929,10 +933,8 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
   justify-content: center;
   gap: 0 2px;
   min-height: 44px;
-  font-family: var(--emoji-font);
-  font-weight: 400;
-  font-size: min(1.7rem, 7.2vw);
-  line-height: 1.25;
+  font-size: min(2rem, 8.4vw);
+  line-height: 1;
 }
 
 .patch-flowers span {
@@ -1055,10 +1057,25 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
   text-overflow: ellipsis;
 }
 
-.rec-emoji {
+.rec-pic {
   display: inline-block;
-  width: 1.5em;
-  font-family: var(--emoji-font);
+  font-size: 1.5em;
+  vertical-align: -0.3em;
+  margin-right: 0.25em;
+}
+
+/* 文の なかに ならべる 小さな絵 */
+.note .art {
+  display: inline-block;
+  font-size: 1.35em;
+  vertical-align: -0.28em;
+}
+
+.small-btn svg {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.25em;
+  margin-right: 0.3em;
 }
 
 .meter {
@@ -1190,7 +1207,6 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 
 .spark {
   position: absolute;
-  font-family: var(--emoji-font);
   font-size: 30px;
   line-height: 1;
   transform: translate(-50%, -50%);

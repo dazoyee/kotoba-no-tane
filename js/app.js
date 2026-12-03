@@ -1,6 +1,6 @@
 import { CATEGORIES, ALL_WORDS } from './words.js';
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const STORE_KEY = 'kotoba-no-tane:v1';
 const ROUND = 5; // クイズ1回の もんだい数
 const HOLD_MS = 1200; // せってい を ひらく ながおし時間
@@ -10,7 +10,10 @@ const WORD_BY_ID = Object.fromEntries(ALL_WORDS.map((w) => [w.id, w]));
 
 const RATES = { slow: 0.7, normal: 0.85, fast: 1.0 };
 const PRAISES = ['せいかい！', 'すごい！', 'やったね！', 'じょうず！', 'ぴんぽーん！'];
-const FLOWERS = ['🌷', '🌸', '🌻', '🌼', '🌺'];
+const FLOWERS = ['ui/flower-tulip', 'ui/flower-sakura', 'ui/flower-himawari', 'ui/flower-daisy', 'ui/flower-hibiscus'];
+
+// 絵（img/ にある SVG のイラスト）。絵文字は使わない
+const art = (path) => `<img class="art" src="img/${path}.svg" alt="" draggable="false">`;
 
 // カードの絵の うごき（なかまごと）
 const MOTION = {
@@ -102,8 +105,8 @@ const isHeard = (word) => isKnown(word) || (state.words[word.id]?.s || 0) > 0;
 function growth(cat) {
   const known = cat.words.filter(isKnown).length;
   if (!known) return '';
-  if (known >= cat.words.length) return '🌸';
-  return known * 2 >= cat.words.length ? '🌿' : '🌱';
+  if (known >= cat.words.length) return 'ui/flower-sakura';
+  return known * 2 >= cat.words.length ? 'ui/leaves' : 'ui/sprout';
 }
 
 /* ---------- おんせい（Web Speech API） ---------- */
@@ -308,14 +311,14 @@ function replayAnimation(el, cls) {
   el.classList.add(cls);
 }
 
-function burst(fromEl, symbols = ['⭐', '✨', '🌟']) {
+function burst(fromEl, symbols = ['ui/star', 'ui/sparkle']) {
   const rect = fromEl.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
   for (let i = 0; i < 12; i++) {
     const s = document.createElement('span');
     s.className = 'spark';
-    s.textContent = symbols[i % symbols.length];
+    s.innerHTML = art(symbols[i % symbols.length]);
     const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
     const dist = 90 + Math.random() * 90;
     s.style.left = `${cx}px`;
@@ -386,8 +389,8 @@ function gardenPatch(max) {
       <div class="patch-flowers">
         ${
           shown
-            ? flowers.map((f, n) => `<span style="--i:${n}"${n === shown - 1 ? ' class="newest"' : ''}>${f}</span>`).join('')
-            : '<span class="sprout">🌱</span><em>クイズで おはなが さくよ</em>'
+            ? flowers.map((f, n) => `<span style="--i:${n}"${n === shown - 1 ? ' class="newest"' : ''}>${art(f)}</span>`).join('')
+            : `<span class="sprout">${art('ui/sprout')}</span><em>クイズで おはなが さくよ</em>`
         }
       </div>
     </div>`;
@@ -398,13 +401,16 @@ const ICON = {
   next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   speaker:
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  again:
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12.2-4.700M19 12a7 7 0 0 1-12.2 4.7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17.8 3.200v4.600h-4.600M6.2 20.800v-4.600h4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.500L12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.500V20h4.500v-5.500h3V20H18v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="6.2" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" stroke-width="2"/><path stroke-width="3.2" d="M12 2.6v2.2M12 19.200v2.200M2.600 12h2.200M19.200 12h2.200M5.350 5.350l1.560 1.560M17.090 17.090l1.560 1.560M5.350 18.650l1.560-1.560M17.090 6.910l1.560-1.560"/></g></svg>',
 };
 
 function pic(item) {
   return item.color
     ? `<span class="pic pic-color" style="--c:${item.color}"></span>`
-    : `<span class="pic">${item.emoji}</span>`;
+    : `<span class="pic">${art(`words/${item.id}`)}</span>`;
 }
 
 function label(text) {
@@ -438,7 +444,7 @@ function renderHome() {
         <h1>ことばのたね</h1>
       </div>
       <div class="bar-right">
-        <span class="flower-count" aria-label="あつめた おはな ${state.flowers}こ">🌸<b>${state.flowers}</b></span>
+        <span class="flower-count" aria-label="あつめた おはな ${state.flowers}こ">${art('ui/flower-sakura')}<b>${state.flowers}</b></span>
         <button class="round-btn hold" data-hold="settings" aria-label="せってい（おとなのひとが ながおし）">${ICON.gear}</button>
       </div>
     </header>
@@ -448,14 +454,14 @@ function renderHome() {
           const stage = growth(cat);
           return `
           <button class="tile" data-act="cat" data-id="${cat.id}" style="--bg:${cat.color};--i:${n}">
-            <span class="pic bob">${cat.emoji}</span>
+            <span class="pic bob">${art(cat.icon)}</span>
             ${label(cat.name)}
-            ${stage ? `<span class="badge">${stage}</span>` : ''}
+            ${stage ? `<span class="badge">${art(stage)}</span>` : ''}
           </button>`;
         }).join('')}
       </div>
       <button class="wide-btn" data-act="quiz" data-id="all">
-        <span class="wide-emoji">🎲</span><span>ぜんぶ まぜて クイズ</span>
+        <span class="wide-pic">${art('ui/dice')}</span><span>ぜんぶ まぜて クイズ</span>
       </button>
       ${gardenPatch(8)}
     </main>`
@@ -471,7 +477,7 @@ function renderCategory(catId) {
     `
     <header class="bar">
       <button class="round-btn" data-act="home" aria-label="もどる">${ICON.back}</button>
-      <h1><span class="bar-emoji">${cat.emoji}</span>${cat.name}</h1>
+      <h1><span class="bar-pic">${art(cat.icon)}</span>${cat.name}</h1>
       <span class="bar-spacer"></span>
     </header>
     <main class="scroll">
@@ -482,7 +488,7 @@ function renderCategory(catId) {
           <button class="tile" data-act="card" data-index="${i}" style="--bg:${cat.color};--i:${i}">
             ${pic(word)}
             ${label(word.kana)}
-            ${isKnown(word) ? '<span class="badge">⭐</span>' : ''}
+            ${isKnown(word) ? `<span class="badge">${art('ui/star')}</span>` : ''}
           </button>`
           )
           .join('')}
@@ -490,7 +496,7 @@ function renderCategory(catId) {
     </main>
     <footer class="foot">
       <button class="wide-btn" data-act="quiz" data-id="${cat.id}">
-        <span class="wide-emoji">🎯</span><span>どれかな？ クイズ</span>
+        <span class="wide-pic">${art('ui/target')}</span><span>どれかな？ クイズ</span>
       </button>
     </footer>`
   );
@@ -519,14 +525,14 @@ function renderCard(catId, index, direction = '') {
     `
     <header class="bar">
       <button class="round-btn" data-act="cat" data-id="${cat.id}" data-quiet="1" aria-label="もどる">${ICON.back}</button>
-      <h1><span class="bar-emoji">${cat.emoji}</span>${cat.name}</h1>
+      <h1><span class="bar-pic">${art(cat.icon)}</span>${cat.name}</h1>
       <span class="counter">${i + 1}<small> / ${total}</small></span>
     </header>
     <main class="card-stage">
       <button class="big-card ${direction}" data-act="say" style="--bg:${cat.color}" aria-label="${word.kana}">
         <span class="pic-wrap"><span class="pic-float m-${motionOf(cat, word)}">${pic(word)}</span></span>
         ${singWord('span', 'word', word.kana)}
-        ${word.eg?.length ? `<span class="eg">${word.eg.map((e, k) => `<i style="--k:${k}">${e}</i>`).join('')}</span>` : ''}
+        ${word.eg?.length ? `<span class="eg">${word.eg.map((e, k) => `<i style="--k:${k}">${art(e)}</i>`).join('')}</span>` : ''}
         <span class="hint">${word.hint}</span>
       </button>
     </main>
@@ -577,7 +583,7 @@ function renderQuestion() {
     <header class="bar">
       <button class="round-btn" data-act="${q.cat ? 'cat' : 'home'}" data-id="${q.cat ? q.cat.id : ''}" data-quiet="1" aria-label="やめる">${ICON.back}</button>
       <div class="dots" aria-label="${q.targets.length}もん中 ${q.i + 1}もんめ">
-        ${q.targets.map((_, n) => `<i class="${n < q.i ? 'done' : n === q.i ? 'now' : ''}">${n < q.i ? '🌱' : ''}</i>`).join('')}
+        ${q.targets.map((_, n) => `<i class="${n < q.i ? 'done' : n === q.i ? 'now' : ''}">${n < q.i ? art('ui/sprout') : ''}</i>`).join('')}
       </div>
       <span class="bar-spacer"></span>
     </header>
@@ -624,7 +630,7 @@ function pickChoice(btn) {
     const dot = app.querySelector('.dots i.now');
     if (dot) {
       dot.className = 'done fresh';
-      dot.textContent = '🌱';
+      dot.innerHTML = art('ui/sprout');
     }
     record(target.id, q.missed ? 's' : 'c');
     chime('ok');
@@ -657,17 +663,17 @@ function renderResult() {
     'result',
     `
     <main class="result">
-      <div class="result-hero"><span class="rays"></span><div class="result-flower">${flower}</div></div>
+      <div class="result-hero"><span class="rays"></span><div class="result-flower">${art(flower)}</div></div>
       <h1>よくできました！</h1>
       <p class="result-sub">おはなが さいたよ</p>
       ${gardenPatch(14)}
     </main>
     <footer class="foot result-foot">
       <button class="wide-btn" data-act="quiz" data-id="${catId}">
-        <span class="wide-emoji">🔁</span><span>もういっかい</span>
+        <span class="wide-pic line">${ICON.again}</span><span>もういっかい</span>
       </button>
       <button class="wide-btn ghost" data-act="${cat ? 'cat' : 'home'}" data-id="${cat ? cat.id : ''}" data-quiet="1">
-        <span class="wide-emoji">🏠</span><span>おしまい</span>
+        <span class="wide-pic line">${ICON.home}</span><span>おしまい</span>
       </button>
     </footer>`
   );
@@ -676,7 +682,7 @@ function renderResult() {
   speak(['よくできました！', 'お花が、咲いたよ']);
   later(() => {
     const el = app.querySelector('.result-flower');
-    if (el) burst(el, ['🌸', '✨', '🌼', '⭐']);
+    if (el) burst(el, ['ui/flower-sakura', 'ui/sparkle', 'ui/flower-daisy', 'ui/star']);
   }, 250);
 }
 
@@ -719,7 +725,7 @@ function renderSettings() {
       <section>
         <h2>声</h2>
         ${voiceBlock}
-        <button class="small-btn" data-act="test-voice">🔊 ためしに聞く</button>
+        <button class="small-btn" data-act="test-voice">${ICON.speaker}ためしに聞く</button>
       </section>
       <section>
         <h2>話す速さ</h2>
@@ -751,13 +757,13 @@ function renderSettings() {
             const known = cat.words.filter(isKnown).length;
             return `
             <div class="rec-row" aria-label="${cat.name}：聞いた ${heard}語、当てた ${known}語（全${total}語）">
-              <span class="rec-name"><span class="rec-emoji">${cat.emoji}</span>${cat.name}</span>
+              <span class="rec-name"><span class="rec-pic">${art(cat.icon)}</span>${cat.name}</span>
               <span class="meter"><i class="heard" style="width:${(heard / total) * 100}%"></i><i class="known" style="width:${(known / total) * 100}%"></i></span>
               <span class="rec-num"><i class="sw heard"></i>${heard}<i class="sw known"></i>${known}<small>/${total}</small></span>
             </div>`;
           }).join('')}
         </div>
-        <p class="note">「当てた」は、クイズで1回目に正しく選べたことばの数です。ホームの絵には 🌱→🌿→🌸、ずかんの絵には ⭐ がつきます。</p>
+        <p class="note">「当てた」は、クイズで1回目に正しく選べたことばの数です。ホームの絵には ${art('ui/sprout')}→${art('ui/leaves')}→${art('ui/flower-sakura')}、ずかんの絵には ${art('ui/star')} がつきます。</p>
         <button class="small-btn danger" data-act="reset-words">きろくをリセットする</button>
       </section>
       <section>
@@ -862,7 +868,7 @@ function cancelHold(showHelp) {
   clearTimeout(holdTimer);
   holdBtn.classList.remove('holding');
   holdBtn = null;
-  if (showHelp) toast('⚙️ せっていは おとなのひとが ながおし');
+  if (showHelp) toast('せっていは おとなのひとが ながおし');
 }
 
 app.addEventListener('pointerdown', (event) => {

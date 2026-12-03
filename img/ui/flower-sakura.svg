@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="sk" gradientUnits="userSpaceOnUse" cx="100" cy="100" r="86">
+      <stop offset="0" stop-color="#e0407c"/>
+      <stop offset=".3" stop-color="#f79abb"/>
+      <stop offset=".7" stop-color="#ffd0df"/>
+      <stop offset="1" stop-color="#f6a5c2"/>
+    </radialGradient>
+    <radialGradient id="sl" cx="30%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b02a62" stop-opacity=".22"/>
+    </radialGradient>
+    <clipPath id="sc">
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(72 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(144 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(216 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(288 100 100)"/>
+    </clipPath>
+  </defs>
+  <g fill="url(#sk)" stroke="#e989ad" stroke-width="2" stroke-linejoin="round">
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(72 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(144 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(216 100 100)"/>
+    <path d="M100 100C68 84 58 44 88 16l12 13 12-13c30 28 20 68-12 84z" transform="rotate(288 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="90" fill="url(#sl)" clip-path="url(#sc)"/>
+  <g stroke="#d43a74" stroke-width="2.5" stroke-linecap="round">
+    <path d="M100 100V72M100 100l26.6-8.700M100 100l16.5 22.700M100 100l-16.5 22.700M100 100l-26.6-8.7"/>
+  </g>
+  <circle cx="100" cy="100" r="11" fill="#d6306e"/>
+  <g fill="#ffd84a">
+    <circle cx="100" cy="70" r="5"/><circle cx="128.5" cy="90.7" r="5"/><circle cx="117.6" cy="124.3" r="5"/><circle cx="82.4" cy="124.3" r="5"/><circle cx="71.5" cy="90.7" r="5"/>
+  </g>
+</svg>

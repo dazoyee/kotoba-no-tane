@@ -2,7 +2,7 @@
 // アプリ一式をキャッシュして、オフラインでも起動できるようにする。
 // ファイルを更新したら CACHE の番号を上げると、古いキャッシュが確実に入れ替わる。
 
-const CACHE = 'kotoba-no-tane-v3';
+const CACHE = 'kotoba-no-tane-v4';
 
 const ASSETS = [
   './',
@@ -16,6 +16,9 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
+  // 絵（tools/update-sw-assets.cjs が書きこむ）
+  // <img>
+  // </img>
 ];
 
 self.addEventListener('install', (event) => {

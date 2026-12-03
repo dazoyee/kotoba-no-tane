@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="shine" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M100 16.8L124.1 75.6L187.5 80.4L139 121.5L154.1 183.2L100 149.8L45.9 183.2L61 121.5L12.5 80.4L75.9 75.6z" fill="#d98a08" stroke="#d98a08" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M100 108.8L100 16.8L75.9 75.6z" fill="#ffe066"/>
+  <path d="M100 108.8L100 16.8L124.1 75.6z" fill="#e69510"/>
+  <path d="M100 108.8L187.5 80.4L124.1 75.6z" fill="#ffe680"/>
+  <path d="M100 108.8L187.5 80.4L139 121.5z" fill="#dc8a0a"/>
+  <path d="M100 108.8L154.1 183.2L139 121.5z" fill="#f2ab1f"/>
+  <path d="M100 108.8L154.1 183.2L100 149.8z" fill="#fbc02d"/>
+  <path d="M100 108.8L45.9 183.2L100 149.8z" fill="#d07c06"/>
+  <path d="M100 108.8L45.9 183.2L61 121.5z" fill="#fff0a0"/>
+  <path d="M100 108.8L12.5 80.4L61 121.5z" fill="#eb9d16"/>
+  <path d="M100 108.8L12.5 80.4L75.9 75.6z" fill="#ffd740"/>
+  <circle cx="100" cy="106" r="40" fill="url(#shine)" opacity=".45"/>
+  <path d="M74 52c1 8 3 10 11 11-8 1-10 3-11 11-1-8-3-10-11-11 8-1 10-3 11-11z" fill="#fff" opacity=".95"/>
+  <circle cx="60" cy="96" r="3" fill="#fff" opacity=".8"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="puff" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="110" y2="160">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#f4f8fc"/>
+      <stop offset=".82" stop-color="#cfdbea"/>
+      <stop offset="1" stop-color="#a3b6cf"/>
+    </linearGradient>
+    <radialGradient id="lobe" cx="38%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g fill="#8fa5c2">
+    <circle cx="50" cy="122" r="37"/><circle cx="84" cy="88" r="41"/><circle cx="128" cy="96" r="37"/><circle cx="154" cy="124" r="35"/>
+    <rect x="50" y="110" width="104" height="49" rx="20"/>
+  </g>
+  <g fill="url(#puff)">
+    <circle cx="50" cy="121" r="34.5"/><circle cx="84" cy="87.5" r="38.5"/><circle cx="128" cy="95.5" r="34.5"/><circle cx="154" cy="123" r="32.5"/>
+    <rect x="50" y="108" width="104" height="48" rx="20"/>
+  </g>
+  <path d="M26 138c14 12 34 10 44-2M76 146c16 10 38 8 50-4M130 144c12 8 30 8 42-4" fill="none" stroke="#9fb3cd" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M112 78c8-8 22-10 32-4M56 100c-10-2-20 0-26 8" fill="none" stroke="#b7c6da" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="82" cy="82" r="30" fill="url(#lobe)"/>
+  <circle cx="128" cy="94" r="24" fill="url(#lobe)" opacity=".9"/>
+  <circle cx="50" cy="118" r="24" fill="url(#lobe)" opacity=".9"/>
+</svg>

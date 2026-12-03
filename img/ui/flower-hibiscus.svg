@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="hl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a93"/><stop offset=".6" stop-color="#ee2f55"/><stop offset="1" stop-color="#b3123c"/>
+    </linearGradient>
+    <linearGradient id="hm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb6a7b"/><stop offset=".6" stop-color="#e02049"/><stop offset="1" stop-color="#a30e36"/>
+    </linearGradient>
+    <linearGradient id="hd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ee3d5c"/><stop offset=".6" stop-color="#c9163f"/><stop offset="1" stop-color="#8c0a2c"/>
+    </linearGradient>
+    <radialGradient id="he" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#6e0520"/><stop offset=".6" stop-color="#8f0a2c" stop-opacity=".7"/><stop offset="1" stop-color="#8f0a2c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0a8"/><stop offset="1" stop-color="#f08a5a"/>
+    </linearGradient>
+  </defs>
+  <path d="M100 104C56 96 34 56 62 26c8-9 20-6 26-12 8-8 20-6 26 0 8 6 20 2 28 14 22 32-2 66-42 76z" fill="url(#hm)" stroke="#9c0c32" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M100 104C56 96 34 56 62 26c8-9 20-6 26-12 8-8 20-6 26 0 8 6 20 2 28 14 22 32-2 66-42 76z" transform="rotate(72 100 100)" fill="url(#hd)" stroke="#9c0c32" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M100 104C56 96 34 56 62 26c8-9 20-6 26-12 8-8 20-6 26 0 8 6 20 2 28 14 22 32-2 66-42 76z" transform="rotate(144 100 100)" fill="url(#hd)" stroke="#9c0c32" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M100 104C56 96 34 56 62 26c8-9 20-6 26-12 8-8 20-6 26 0 8 6 20 2 28 14 22 32-2 66-42 76z" transform="rotate(216 100 100)" fill="url(#hm)" stroke="#9c0c32" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M100 104C56 96 34 56 62 26c8-9 20-6 26-12 8-8 20-6 26 0 8 6 20 2 28 14 22 32-2 66-42 76z" transform="rotate(288 100 100)" fill="url(#hl)" stroke="#9c0c32" stroke-opacity=".5" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="34" fill="url(#he)"/>
+  <path d="M100 100l44 40" fill="none" stroke="url(#hs)" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#ffd633">
+    <circle cx="136" cy="126" r="6"/><circle cx="128" cy="138" r="6"/><circle cx="147" cy="133" r="6"/><circle cx="140" cy="146" r="6"/><circle cx="152" cy="146" r="6"/>
+  </g>
+</svg>

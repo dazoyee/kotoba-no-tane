@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a3d"/>
+      <stop offset=".55" stop-color="#e2a05a"/>
+      <stop offset="1" stop-color="#f6e3c4"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9712e"/>
+      <stop offset="1" stop-color="#d9b88c"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e09a52"/>
+      <stop offset=".6" stop-color="#f1d2a6"/>
+      <stop offset="1" stop-color="#fbf1df"/>
+    </linearGradient>
+    <radialGradient id="head" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#e8a55c"/>
+      <stop offset="1" stop-color="#c97b32"/>
+    </radialGradient>
+    <radialGradient id="cream" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#f0dcbc"/>
+    </radialGradient>
+  </defs>
+  <!-- しっぽ -->
+  <path d="M150 98c18-4 26-22 16-34-9-11-26-6-26 6 0 8 8 11 13 7" fill="none" stroke="#d98a3d" stroke-width="15" stroke-linecap="round"/>
+  <path d="M152 92c12-4 17-16 11-24-5-7-15-5-16 2" fill="none" stroke="#f6e3c4" stroke-width="6" stroke-linecap="round"/>
+  <!-- むこうがわの あし -->
+  <path d="M88 122c1 18 0 36-1 52h13c0-16 2-34 5-52zM126 124c4 16 6 34 6 50h13c0-18-2-36-4-52z" fill="url(#far)"/>
+  <!-- からだ -->
+  <path d="M60 96c20-10 68-12 90-2 14 7 16 28 8 40-8 10-36 10-60 8-18-1-34-4-40-12-6-10-6-28 2-34z" fill="url(#coat)"/>
+  <!-- うしろあし -->
+  <path d="M134 108c16-4 28 8 26 26-1 9-6 16-6 26v14h-15v-12c0-8-4-12-8-18-7-11-6-32 3-36z" fill="url(#leg)"/>
+  <!-- まえあし -->
+  <path d="M62 116c-1 20 0 40 0 58h15c0-18 2-38 6-56z" fill="url(#leg)"/>
+  <!-- あしさき -->
+  <g fill="#fbf3e4"><ellipse cx="68" cy="174" rx="10" ry="5"/><ellipse cx="145" cy="174" rx="10" ry="5"/><ellipse cx="93" cy="174" rx="8" ry="4" opacity=".8"/><ellipse cx="138" cy="174" rx="6" ry="3.5" opacity="0"/></g>
+  <!-- むね -->
+  <path d="M56 96c-6 12-4 30 8 40 6-12 8-28 4-42z" fill="url(#cream)"/>
+  <!-- みみ -->
+  <path d="M38 52l4-30 22 22zM66 44l14-26 10 32z" fill="#c97b32"/>
+  <path d="M43 46l2-16 11 12zM72 42l8-15 5 19z" fill="#f2c9a6"/>
+  <!-- あたま -->
+  <path d="M30 70c0-20 16-32 34-32s32 12 32 32c0 12-4 22-12 28-8 7-32 7-40 0-8-6-14-16-14-28z" fill="url(#head)"/>
+  <!-- ほお・くちもと -->
+  <path d="M34 78c4 16 16 24 30 24s24-8 28-24c-8-4-14-2-20 4-4 4-12 4-16 0-6-6-14-8-22-4z" fill="url(#cream)"/>
+  <ellipse cx="62" cy="86" rx="15" ry="12" fill="#fffaf0"/>
+  <!-- め -->
+  <ellipse cx="47" cy="68" rx="4.6" ry="5" fill="#2a1a10"/>
+  <ellipse cx="77" cy="68" rx="4.6" ry="5" fill="#2a1a10"/>
+  <circle cx="45.600" cy="66.300" r="1.500" fill="#fff"/>
+  <circle cx="75.600" cy="66.300" r="1.500" fill="#fff"/>
+  <path d="M41 60c3-3 8-3 11-1M72 59c3-2 8-2 11 1" fill="none" stroke="#f6e3c4" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <!-- はな・くち -->
+  <path d="M55 80c0-4 14-4 14 0 0 4-4 7-7 7s-7-3-7-7z" fill="#22160f"/>
+  <ellipse cx="60" cy="80" rx="2.600" ry="1.300" fill="#fff" opacity=".5"/>
+  <path d="M62 87v5M62 92c-3 4-8 4-11 1M62 92c3 4 8 4 11 1" fill="none" stroke="#5a3a24" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

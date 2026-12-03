@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9db5"/>
+      <stop offset=".6" stop-color="#ee4d7a"/>
+      <stop offset="1" stop-color="#b8234f"/>
+    </linearGradient>
+    <linearGradient id="petalB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f77a9c"/>
+      <stop offset="1" stop-color="#a81c46"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6fb043"/>
+      <stop offset="1" stop-color="#3c7d2a"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ad15c"/>
+      <stop offset="1" stop-color="#3a7f2b"/>
+    </linearGradient>
+  </defs>
+  <path d="M96 92c2 30 2 62 0 96h9c2-34 2-66 0-96z" fill="url(#stem)"/>
+  <path d="M100 176c-8-30-30-52-56-60-4 28 16 56 56 60z" fill="url(#leaf)"/>
+  <path d="M99 174c-12-22-30-40-52-56" fill="none" stroke="#2f6d22" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M101 160c4-28 22-50 50-62 6 26-10 54-50 62z" fill="url(#leaf)"/>
+  <path d="M102 158c10-22 26-42 46-58" fill="none" stroke="#2f6d22" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M62 30c-10 22-8 52 10 66 10 6 20 6 28 2-18-16-28-40-38-68z" fill="url(#petalB)"/>
+  <path d="M138 30c10 22 8 52-10 66-10 6-20 6-28 2 18-16 28-40 38-68z" fill="url(#petalB)"/>
+  <path d="M100 16c-20 20-28 48-22 68 4 12 12 18 22 18s18-6 22-18c6-20-2-48-22-68z" fill="url(#petal)"/>
+  <path d="M100 28c-8 18-10 44-6 68" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <path d="M70 60c-2 14 4 30 16 38M130 60c2 14-4 30-16 38" fill="none" stroke="#8f1a3c" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
