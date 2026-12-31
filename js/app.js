@@ -466,6 +466,7 @@ function renderHome() {
       ${gardenPatch(8)}
     </main>`
   );
+  applyUpdate();
 }
 
 /* カテゴリ（ずかん） */
@@ -936,12 +937,33 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopSpeech();
 });
 
-/* ---------- きどう ---------- */
+/* ---------- こうしん ---------- */
+
+let updated = false;
+
+// 新しい版が入っていれば読み込み直す。あそびを とめないよう、ホームに いるときだけ
+function applyUpdate() {
+  if (updated && view === 'home') location.reload();
+}
 
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  const sw = navigator.serviceWorker;
+  // はじめて入ったときは、いま見えているものが最新なので読み込み直さない
+  let installed = Boolean(sw.controller);
+  sw.addEventListener('controllerchange', () => {
+    updated = installed;
+    installed = true;
+    applyUpdate();
+  });
+  window.addEventListener('load', async () => {
+    const registration = await sw.register('./sw.js').catch(() => null);
+    // ホーム画面から開いたアプリは、もどってきても読み込みが起きないため、そのたびに更新を確かめる
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) registration?.update().catch(() => {});
+    });
   });
 }
+
+/* ---------- きどう ---------- */
 
 renderHome();

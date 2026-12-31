@@ -1,0 +1,11 @@
+{
+  "name": "kotoba-no-tane",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js"
+  },
+  "devDependencies": {
+    "workbox-build": "^7.4.1"
+  }
+}

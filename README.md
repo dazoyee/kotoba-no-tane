@@ -33,6 +33,8 @@ iPhone の Safari で動き、ホーム画面に追加するとアプリのよ�
 2. 共有ボタン →「ホーム画面に追加」
 3. ホーム画面の「ことばのたね」から起動（一度開けばオフラインでも動きます）
 
+新しい版は自動で入り、ホームの画面にいるときに切り替わります。
+
 音声は iPhone 内蔵の読み上げ（Web Speech API）を使います。
 
 - 音が出ないときは、本体の音量と消音モードを確認して、絵をもう一度タップしてください
@@ -40,12 +42,11 @@ iPhone の Safari で動き、ホーム画面に追加するとアプリのよ�
 
 ## GitHub Pages で公開する
 
-ビルドは不要です。リポジトリの中身をそのまま配信します。
+`main` に push すると、GitHub Actions がビルドして公開します。
 
 1. GitHub のリポジトリ → **Settings** → **Pages**
-2. **Source** を「Deploy from a branch」にする
-3. 公開するブランチと `/ (root)` を選んで **Save**
-4. 数分後に `https://<ユーザー名>.github.io/kotoba-no-tane/` で開けます
+2. **Source** を「GitHub Actions」にする
+3. `main` に push すると、数分後に `https://<ユーザー名>.github.io/kotoba-no-tane/` で開けます
 
 パスはすべて相対指定なので、サブディレクトリ配下でもそのまま動きます。
 
@@ -56,14 +57,13 @@ index.html              画面の土台
 css/style.css           見た目
 js/app.js               画面・音声・クイズの処理
 js/words.js             ことばデータ
-sw.js                   Service Worker（オフライン対応）
 manifest.webmanifest    PWA の設定
 img/words/              ことばの絵（<ID>.svg）
 img/extra/              「いろ」の例にだけ使う絵
 img/ui/                 お花・星・芽など、画面の飾りの絵
 icons/                  アイコン（icon.svg が元データ）
 tools/make-icons.cjs    icon.svg から PNG を作るスクリプト
-tools/update-sw-assets.cjs  img/ の絵を sw.js のキャッシュ対象に書きこむスクリプト
+tools/build.js          公開用の dist/ と Service Worker（オフライン対応・自動更新）を作るスクリプト
 ```
 
 ## ことばを追加・変更する
@@ -77,21 +77,25 @@ w('inu', 'いぬ', 'わんわん！', '犬'),
 
 - 絵は `img/words/<ID>.svg` を表示します。ことばを足すときは同じ名前で絵も足してください（`viewBox="0 0 200 200"`、背景は透明、文字なし）
 - 「いろ」は `c('aka', 'あか', '#E53935', 'りんごの いろ', '赤', ['words/ringo', 'words/ichigo', 'words/tomato'])` の形で、最後がその色のものの絵（`img/` からのパス）です
-- 絵を足したり消したりしたら `node tools/update-sw-assets.cjs` を実行して、オフライン用のキャッシュ対象を更新します
 - 絵の動きは `js/app.js` の `MOTION`（なかまごと）と `WORD_MOTION`（ことばごと）で変えられます
 - 読み上げ用の表記は、短い語（「め」「て」「は」など）を正しく読ませるために漢字で指定しています。読み方がおかしい語があれば、ここをひらがな／漢字に変えて調整してください
 - 「ひとこと」は助詞の「は」「へ」を避けると読みまちがいが起きにくくなります
 
-## 更新するときの注意
+## 更新のしくみ
 
-ファイルを変更したら、`sw.js` の `CACHE`（例：`kotoba-no-tane-v4`）の番号を上げてください。
-端末側の古いキャッシュが確実に入れ替わります（反映は次回の起動から）。
+Service Worker は、公開するファイルの中身から [Workbox](https://developer.chrome.com/docs/workbox) がビルドのたびに作ります。
+ファイルを変えて公開すれば端末側も入れ替わるので、番号を手で上げる必要はありません。
+公開するファイルやフォルダを増やしたときは、`tools/build.js` の一覧に足してください。
 
 ## 手元で確認する
 
 ```sh
-python3 -m http.server 8000
+npm install
+npm run build
+python3 -m http.server 8000 -d dist
 # http://localhost:8000/ を開く
 ```
+
+見た目や動きだけを確かめるなら、ビルドせずにリポジトリの直下を配信しても動きます。
 
 Service Worker は `https://` か `localhost` でのみ動きます。
