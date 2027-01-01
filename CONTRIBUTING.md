@@ -13,6 +13,7 @@ npm install
 ```
 
 アプリ本体は素の HTML / CSS / JavaScript で、依存パッケージは公開用のファイルを作るためだけに使います。
+読み上げは Web Speech API、記録の保存は localStorage を使い、サーバーもデータベースも持ちません。
 
 ## ビルドと動作確認
 
