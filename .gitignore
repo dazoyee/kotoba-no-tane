@@ -1,2 +1,5 @@
 node_modules/
 dist/
+
+# 個人用のエージェント向け指示
+AGENTS.local.md
