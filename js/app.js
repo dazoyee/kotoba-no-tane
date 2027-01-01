@@ -67,7 +67,6 @@ const toastEl = document.getElementById('toast');
 const DEFAULTS = {
   settings: { voiceURI: '', rate: 'normal', choices: 2, hint: true, sfx: true },
   flowers: 0,
-  sprouts: 0, // つぎの おはなまでに こたえた もんだい数（0〜ROUND-1）
   words: {}, // ことばごとの きろく { id: { s: きいた回数, c: クイズで1回で当てた回数, m: まちがえたまま } }
 };
 
@@ -77,7 +76,6 @@ function loadState() {
     return {
       settings: { ...DEFAULTS.settings, ...(raw.settings || {}) },
       flowers: Number.isFinite(raw.flowers) ? raw.flowers : 0,
-      sprouts: Number.isInteger(raw.sprouts) && raw.sprouts > 0 && raw.sprouts < ROUND ? raw.sprouts : 0,
       words: raw.words && typeof raw.words === 'object' ? raw.words : {},
     };
   } catch {
@@ -396,15 +394,15 @@ function singWord(tag, cls, kana) {
     .join('')}</${tag}>`;
 }
 
-function gardenPatch(max) {
-  const shown = Math.min(state.flowers, max);
+function gardenPatch() {
+  const shown = Math.min(state.flowers, 8);
   const flowers = Array.from({ length: shown }, (_, n) => FLOWERS[(state.flowers - shown + n) % FLOWERS.length]);
   return `
     <div class="patch${shown ? '' : ' empty'}" aria-label="あつめた おはな ${state.flowers}こ">
       <div class="patch-flowers">
         ${
           shown
-            ? flowers.map((f, n) => `<span style="--i:${n}"${n === shown - 1 ? ' class="newest"' : ''}>${art(f)}</span>`).join('')
+            ? flowers.map((f, n) => `<span style="--i:${n}">${art(f)}</span>`).join('')
             : `<span class="sprout">${art('ui/sprout')}</span><em>クイズで おはなが さくよ</em>`
         }
       </div>
@@ -418,7 +416,6 @@ const ICON = {
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5V18c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.500L12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.500V20h4.500v-5.500h3V20H18v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="6.2" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" stroke-width="2"/><path stroke-width="3.2" d="M12 2.6v2.2M12 19.200v2.200M2.600 12h2.200M19.200 12h2.200M5.350 5.350l1.560 1.560M17.090 17.090l1.560 1.560M5.350 18.650l1.560-1.560M17.090 6.910l1.560-1.560"/></g></svg>',
 };
 
@@ -450,14 +447,6 @@ function setView(name, html) {
 
 function flowerCount() {
   return `<span class="flower-count" aria-label="あつめた おはな ${state.flowers}こ">${art('ui/flower-sakura')}<b>${state.flowers}</b></span>`;
-}
-
-// つぎの おはなまでの すすみぐあい。now は いま こたえている もんだい
-function sproutDots(now = -1) {
-  return `<span class="dots" role="img" aria-label="おはなまで ${ROUND}もん中 ${state.sprouts}もん できた">${Array.from(
-    { length: ROUND },
-    (_, n) => (n < state.sprouts ? `<i class="done">${art('ui/sprout')}</i>` : `<i${n === now ? ' class="now"' : ''}></i>`)
-  ).join('')}</span>`;
 }
 
 // なかまの タイル。act は おしたときの うごき（quiz か cat）
@@ -498,15 +487,14 @@ function renderHome() {
           .map((word, n) => `<span class="hero-pic" style="--i:${n}">${pic(word)}</span>`)
           .join('')}</span>
         <span class="hero-title">どれかな？ クイズ</span>
-        ${sproutDots()}
-        <span class="hero-go">${ICON.play}<span>${state.sprouts ? 'つづきから あそぶ' : 'あそぶ'}</span></span>
+        <span class="hero-go">${ICON.play}<span>あそぶ</span></span>
       </button>
       <div class="section-head">
         <h2>なかまを えらんで クイズ</h2>
         <button class="pill-btn" data-act="zukan">${ICON.book}<span>ずかん</span></button>
       </div>
       ${catGrid('quiz')}
-      ${gardenPatch(8)}
+      ${gardenPatch()}
     </main>`
   );
   applyUpdate();
@@ -612,13 +600,13 @@ function sayCard() {
   });
 }
 
-/* クイズ（やめるまで つづく。ROUNDもん ごとに おはなが さく） */
+/* クイズ（やめるまで ずっと つづく。ROUNDもん ごとに、あそびを とめずに おはなが さく） */
 let recent = []; // さいきん でた ことばの ID（あたらしい じゅん）
 
 // back は やめたときに もどる がめん（'cat' なら ずかんの そのなかま）
 function startQuiz(catId, back) {
   const cat = CAT_BY_ID[catId] || null;
-  current = { cat, pool: cat ? cat.words : ALL_WORDS, back: cat && back === 'cat' ? 'cat' : 'home' };
+  current = { cat, pool: cat ? cat.words : ALL_WORDS, back: cat && back === 'cat' ? 'cat' : 'home', sprouts: 0 };
   renderQuestion();
 }
 
@@ -632,23 +620,22 @@ function nextTarget(pool) {
   return pickOne(unknown.length && Math.random() < 0.6 ? unknown : ready);
 }
 
-// やめる ボタンの いきさき
-const quitAttrs = (q) => (q.back === 'cat' ? `data-act="cat" data-id="${q.cat.id}" data-quiet="1"` : 'data-act="home"');
-
 function renderQuestion() {
   const q = current;
   const target = nextTarget(q.pool);
   recent = [target.id, ...recent].slice(0, REST);
   const others = shuffle(q.pool.filter((w) => w.id !== target.id)).slice(0, settings.choices - 1);
   const options = shuffle([target, ...others]);
-  Object.assign(q, { target, locked: false, missed: false, bloomed: false });
+  Object.assign(q, { target, locked: false, missed: false });
   const bg = q.cat ? q.cat.color : '#F1ECE2';
   setView(
     'quiz',
     `
     <header class="bar">
-      <button class="round-btn" ${quitAttrs(q)} aria-label="やめる">${ICON.back}</button>
-      ${sproutDots(state.sprouts)}
+      <button class="round-btn" data-act="${q.back}" data-id="${q.cat ? q.cat.id : ''}" data-quiet="1" aria-label="やめる">${ICON.back}</button>
+      <div class="dots" aria-label="おはなまで あと ${ROUND - q.sprouts}もん">
+        ${Array.from({ length: ROUND }, (_, n) => `<i class="${n < q.sprouts ? 'done' : n === q.sprouts ? 'now' : ''}">${n < q.sprouts ? art('ui/sprout') : ''}</i>`).join('')}
+      </div>
       ${flowerCount()}
     </header>
     <main class="quiz-stage">
@@ -699,10 +686,16 @@ function pickChoice(btn) {
     }
     record(target.id, q.missed ? 's' : 'c');
     if (!q.missed) markMissed(target.id, false);
-    growSprout();
+    q.sprouts++;
+    const bloomed = q.sprouts === ROUND;
+    if (bloomed) {
+      q.sprouts = 0;
+      state.flowers++;
+      saveState();
+    }
     chime('ok');
     burst(btn);
-    speak([pickOne(PRAISES), target.say], () => later(nextQuestion, 500));
+    speak([pickOne(PRAISES), target.say], () => later(bloomed ? bloom : renderQuestion, 500));
   } else {
     // まちがえても せめない。なまえを おしえて もういちど きく
     q.missed = true;
@@ -713,56 +706,22 @@ function pickChoice(btn) {
   }
 }
 
-// めを 1つ のばす。ROUNDもん たまったら おはなに なる
-function growSprout() {
-  state.sprouts++;
-  if (state.sprouts >= ROUND) {
-    state.sprouts = 0;
-    state.flowers++;
-    current.bloomed = true;
-  }
-  saveState();
-}
-
-function nextQuestion() {
-  if (view === 'quiz' && current.bloomed) renderResult();
-  else if (view === 'quiz' || view === 'result') renderQuestion();
-}
-
-/* おはなが さいた（すこし まつと、つぎの もんだいへ すすむ） */
-function renderResult() {
+// もんだいの うえに おはなを さかせて、そのまま つぎの もんだいへ すすむ
+function bloom() {
   const flower = FLOWERS[(state.flowers - 1) % FLOWERS.length];
-  setView(
-    'result',
-    `
-    <main class="result">
-      <div class="result-hero"><span class="rays"></span><div class="result-flower">${art(flower)}</div></div>
-      <h1>よくできました！</h1>
-      <p class="result-sub">おはなが さいたよ</p>
-      ${gardenPatch(14)}
-    </main>
-    <footer class="foot result-foot">
-      <button class="wide-btn" data-act="next-question">
-        <span class="wide-pic line">${ICON.play}</span><span>つぎの もんだい</span>
-      </button>
-      <button class="wide-btn ghost" ${quitAttrs(current)}>
-        <span class="wide-pic line">${ICON.home}</span><span>おしまい</span>
-      </button>
-    </footer>`
-  );
+  app.querySelector('.quiz-stage').insertAdjacentHTML('beforeend', `<div class="bloom"><span class="rays"></span><span class="bloom-flower">${art(flower)}</span></div>`);
+  app.querySelector('.flower-count').outerHTML = flowerCount();
+  replayAnimation(app.querySelector('.flower-count'), 'bounce');
   chime('fanfare');
   confetti();
-  speak(['よくできました！', 'お花が、咲いたよ'], () => later(nextQuestion, 2000));
-  later(() => {
-    const el = app.querySelector('.result-flower');
-    if (el) burst(el, ['ui/flower-sakura', 'ui/sparkle', 'ui/flower-daisy', 'ui/star']);
-  }, 250);
+  speak('お花が、咲いたよ', () => later(renderQuestion, 500));
 }
 
 // アプリに もどってきたら、とまっていた クイズを つづける
 function resumeQuiz() {
-  if (view === 'result' || (view === 'quiz' && current.locked)) nextQuestion();
-  else if (view === 'quiz') askQuestion();
+  if (view !== 'quiz') return;
+  if (current.locked) renderQuestion();
+  else askQuestion();
 }
 
 /* せってい（おとな向け） */
@@ -909,9 +868,6 @@ app.addEventListener('click', (event) => {
     case 'quiz':
       startQuiz(id, btn.dataset.back);
       break;
-    case 'next-question':
-      nextQuestion();
-      break;
     case 'ask':
       askQuestion();
       break;
@@ -934,7 +890,6 @@ app.addEventListener('click', (event) => {
     case 'reset-flowers':
       if (window.confirm('あつめたお花を0こに戻しますか？')) {
         state.flowers = 0;
-        state.sprouts = 0;
         saveState();
         renderSettings();
       }
