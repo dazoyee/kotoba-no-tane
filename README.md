@@ -4,6 +4,8 @@
 iPhone の Safari で動き、ホーム画面に追加するとアプリのように起動できます（PWA）。
 サーバーもデータベースも使わない、静的ファイルだけのアプリです。
 
+**公開URL: https://dazoyee.github.io/kotoba-no-tane/**
+
 ## あそびかた
 
 | がめん | できること |
