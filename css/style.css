@@ -443,6 +443,112 @@ body[data-view="settings"] #scene {
   pointer-events: none;
 }
 
+/* ---------- ホーム（クイズの いりぐち） ---------- */
+
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 18px;
+  border-radius: 30px;
+  background: radial-gradient(circle at 50% 22%, #fff 0, rgba(255, 255, 255, 0) 62%), #ffe08a;
+  border: 3px solid rgba(74, 55, 40, 0.08);
+  box-shadow: 0 6px 0 var(--edge);
+  transition: transform 0.08s;
+  animation: pop 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+.hero:active {
+  transform: translateY(6px);
+  box-shadow: none;
+}
+
+.hero-pics {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: min(21vw, 11vh, 96px);
+  line-height: 1;
+}
+
+.hero-pic {
+  animation: bob 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+
+.hero-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.hero-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  min-height: 60px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 1.3rem;
+  box-shadow: 0 5px 0 var(--green-dark);
+}
+
+.hero-go svg {
+  width: 30px;
+  height: 30px;
+  animation: jiggle 2.8s ease-in-out infinite;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 18px 2px 10px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: min(1rem, 4.2vw);
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.pill-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--edge);
+  transition: transform 0.08s;
+}
+
+.pill-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.pill-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+body[data-view="home"] .tile {
+  aspect-ratio: 1 / 0.94;
+}
+
 /* がめんが かわる ときの うごき */
 .scroll > .wide-btn,
 .scroll > .patch,
@@ -645,7 +751,7 @@ body[data-view="result"] .foot { animation-delay: 0.6s; }
 
 /* ---------- クイズ ---------- */
 
-/* もんだいごとに めが でる */
+/* こたえるたびに めが でて、5つ そろうと おはなに なる */
 .dots {
   display: flex;
   align-items: center;
@@ -1600,6 +1706,9 @@ noscript {
   .bar { min-height: 56px; padding: 6px 14px; }
   .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .tile:not(.choice) { aspect-ratio: 1 / 0.9; }
+  .hero { display: grid; grid-template-columns: auto minmax(0, 300px); justify-content: center; align-items: center; justify-items: center; gap: 8px 32px; padding: 12px 20px 16px; }
+  .hero-pics { grid-row: 1 / span 3; font-size: min(24vh, 12vw); }
+  .hero-go { min-height: 50px; }
   .tile .pic { font-size: clamp(36px, 17vh, 66px); }
   .big-card { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; column-gap: 32px; row-gap: 8px; }
   .big-card .pic-wrap { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
@@ -1646,6 +1755,8 @@ noscript {
   .brand-logo { width: 36px; height: 36px; }
   .brand h1 { font-size: 1.05rem; }
   .bar-right { gap: 8px; }
+  .bar .dots { gap: 5px; }
+  .bar .dots i { width: 24px; height: 24px; font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
